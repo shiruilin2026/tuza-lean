@@ -1,0 +1,792 @@
+Inspected 1815 modules and 23281 declarations including 17481 theorem declarations (including generated declarations).
+Axioms used: [Quot.sound, Classical.choice, propext]
+Checked proof references from the graph statements across 11872 project declarations.
+Tuza.triangle_packing_covering.{u_1} {V : Type u_1} [Finite V] (G : SimpleGraph V) :
+  ∃ P C,
+    (∀ T ∈ P, ∃ x y z, G.Adj x y ∧ G.Adj y z ∧ G.Adj z x ∧ T = {s(x, y), s(y, z), s(z, x)}) ∧
+      (∀ T ∈ P, ∀ U ∈ P, T ≠ U → Disjoint T U) ∧
+        (∀ e ∈ C, e ∈ G.edgeSet) ∧
+          (∀ (x y z : V), G.Adj x y → G.Adj y z → G.Adj z x → s(x, y) ∈ C ∨ s(y, z) ∈ C ∨ s(z, x) ∈ C) ∧
+            20 * C.card ≤ 49 * P.card
+'Tuza.triangle_packing_covering' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.abstract_bound.{u} :
+  ∃ c,
+    0 < c ∧
+      ∀ (V : Type u) [inst : DecidableEq V] [inst_1 : Fintype V] (G : SimpleGraph V),
+        20 * ↑(Tuza.coveringNumber G) ≤ 49 * ↑(Tuza.packingNumber G) - c * √↑(Tuza.packingNumber G)
+'Tuza.abstract_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.graph_bound_with_saving.{u} :
+  ∃ c,
+    0 < c ∧
+      ∀ (V : Type u) [Finite V] (G : SimpleGraph V),
+        ∃ P C,
+          (∀ T ∈ P, ∃ x y z, G.Adj x y ∧ G.Adj y z ∧ G.Adj z x ∧ T = {s(x, y), s(y, z), s(z, x)}) ∧
+            (∀ T ∈ P, ∀ U ∈ P, T ≠ U → Disjoint T U) ∧
+              (∀ (Q : Finset (Finset (Sym2 V))),
+                  (∀ T ∈ Q, ∃ x y z, G.Adj x y ∧ G.Adj y z ∧ G.Adj z x ∧ T = {s(x, y), s(y, z), s(z, x)}) →
+                    (∀ T ∈ Q, ∀ U ∈ Q, T ≠ U → Disjoint T U) → Q.card ≤ P.card) ∧
+                (∀ e ∈ C, e ∈ G.edgeSet) ∧
+                  (∀ (x y z : V), G.Adj x y → G.Adj y z → G.Adj z x → s(x, y) ∈ C ∨ s(y, z) ∈ C ∨ s(z, x) ∈ C) ∧
+                    (∀ (D : Finset (Sym2 V)),
+                        (∀ e ∈ D, e ∈ G.edgeSet) →
+                          (∀ (x y z : V), G.Adj x y → G.Adj y z → G.Adj z x → s(x, y) ∈ D ∨ s(y, z) ∈ D ∨ s(z, x) ∈ D) →
+                            C.card ≤ D.card) ∧
+                      20 * ↑C.card ≤ 49 * ↑P.card - c * √↑P.card
+'Tuza.graph_bound_with_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.tuza49.{u} {V : Type u} [DecidableEq V] [Fintype V] (G : SimpleGraph V) :
+  20 * Tuza.coveringNumber G ≤ 49 * Tuza.packingNumber G
+'Tuza.tuza49' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.Manuscript.theorem1_1.{u} {V : Type u} [DecidableEq V] [Fintype V] (G : SimpleGraph V) :
+  ↑(Tuza.coveringNumber G) ≤ 49 / 20 * ↑(Tuza.packingNumber G)
+'Tuza.Manuscript.theorem1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.Manuscript.all_graphs.{u} :
+  ∃ c c₁,
+    0 < c ∧
+      0 < c₁ ∧
+        c = 9 * Tuza.eta 21 ∧
+          c₁ = Tuza.spreadConstant 21 30 ∧
+            ∀ (W : Type u) [inst : DecidableEq W] [inst_1 : Fintype W] (G : SimpleGraph W),
+              Tuza.Bound49 G ∧
+                ↑(Tuza.coveringNumber G) ≤ 49 / 20 * ↑(Tuza.packingNumber G) ∧
+                  20 * Tuza.coveringNumber G + 16 * Tuza.Components.deficit (Tuza.triangles G) + Tuza.kappa G ≤
+                      49 * Tuza.packingNumber G ∧
+                    20 * ↑(Tuza.coveringNumber G) ≤
+                        49 * ↑(Tuza.packingNumber G) - 16 * ↑(Tuza.Components.deficit (Tuza.triangles G)) -
+                          c * √↑(Tuza.packingNumber G) ∧
+                      (∀ [inst_2 : DecidableRel G.Adj],
+                          ↑(Tuza.coveringNumber G) ≤ (49 / 20 - c₁ / (80 * ↑G.maxDegree)) * ↑(Tuza.packingNumber G)) ∧
+                        (0 < Tuza.packingNumber G →
+                          ∃ O B,
+                            Tuza.NormalBlocks G O B ∧
+                              ∃ C X,
+                                C.B = B ∧
+                                  C.marks = Finset.biUnion B (Tuza.blockSet G) \ Tuza.supplement G O ∧
+                                    Finset.card C.release = (Tuza.supplement G O).card ∧
+                                      C.DistinctInputs ∧
+                                        20 * ↑(Tuza.coveringNumber G) ≤
+                                            49 * ↑(Tuza.packingNumber G) -
+                                                16 * ↑(Tuza.Components.deficit (Tuza.triangles G)) -
+                                              c₁ * ↑(Tuza.supportRadius G (B ∪ O)) ∧
+                                          20 * ↑(Tuza.coveringNumber G) ≤
+                                            49 * ↑(Tuza.packingNumber G) -
+                                                    16 * ↑(Tuza.Components.deficit (Tuza.triangles G)) -
+                                                  11 / 2 *
+                                                    (↑(Finset.card C.release) + ↑(Tuza.inputless G O B).card -
+                                                      ↑(Tuza.supplement G (B ∪ O)).card) -
+                                                ↑X.sites.card / 32 -
+                                              max (c * √↑(Tuza.packingNumber G)) (c₁ * ↑(Tuza.supportRadius G (B ∪ O))))
+'Tuza.Manuscript.all_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tuza.triangles.{u_1} : {V : Type u_1} → [DecidableEq V] → [Fintype V] → SimpleGraph V → Finset (Finset (Sym2 V)) :=
+fun {V} [DecidableEq V] [Fintype V] G => {T | ∃ x y z, G.Adj x y ∧ G.Adj y z ∧ G.Adj z x ∧ T = Tuza.tri x y z}
+def Tuza.IsPacking.{u_1} : {E : Type u_1} → Finset (Finset E) → Finset (Finset E) → Prop :=
+fun {E} H P => P ⊆ H ∧ (↑P).Pairwise Disjoint
+def Tuza.IsCover.{u_1} : {E : Type u_1} → Finset (Finset E) → Finset E → Prop :=
+fun {E} H C => ∀ T ∈ H, ∃ e ∈ T, e ∈ C
+def Tuza.nu.{u_1} : {E : Type u_1} → [DecidableEq E] → Finset (Finset E) → ℕ :=
+fun {E} [DecidableEq E] H => (Classical.choose ⋯).card
+def Tuza.tau.{u_1} : {E : Type u_1} → Finset (Finset E) → ℕ :=
+fun {E} H => sInf {k | ∃ C, Tuza.IsCover H C ∧ C.card = k}
+def Tuza.coveringNumber.{u_1} : {V : Type u_1} → [DecidableEq V] → [Fintype V] → SimpleGraph V → ℕ :=
+fun {V} [DecidableEq V] [Fintype V] G => Tuza.tau (Tuza.triangles G)
+def Tuza.packingNumber.{u_1} : {V : Type u_1} → [DecidableEq V] → [Fintype V] → SimpleGraph V → ℕ :=
+fun {V} [DecidableEq V] [Fintype V] G => Tuza.nu (Tuza.triangles G)
+structure Tuza.IsOptimal.{u_1} {E : Type u_1} [DecidableEq E] (H : Finset (Finset E)) (F : Tuza.GroupFamily E) : Prop
+number of parameters: 4
+fields:
+  Tuza.IsOptimal.feasible : Tuza.IsFeasible H F
+  Tuza.IsOptimal.maximal : ∀ {G : Tuza.GroupFamily E}, Tuza.IsFeasible H G → Tuza.score G ≤ Tuza.score F
+  Tuza.IsOptimal.fewest : ∀ {G : Tuza.GroupFamily E},
+      Tuza.IsFeasible H G → Tuza.score G = Tuza.score F → Finset.card F ≤ Finset.card G
+constructor:
+  Tuza.IsOptimal.mk.{u_1} {E : Type u_1} [DecidableEq E] {H : Finset (Finset E)} {F : Tuza.GroupFamily E}
+    (feasible : Tuza.IsFeasible H F)
+    (maximal : ∀ {G : Tuza.GroupFamily E}, Tuza.IsFeasible H G → Tuza.score G ≤ Tuza.score F)
+    (fewest :
+      ∀ {G : Tuza.GroupFamily E}, Tuza.IsFeasible H G → Tuza.score G = Tuza.score F → Finset.card F ≤ Finset.card G) :
+    Tuza.IsOptimal H F
+def Tuza.Components.deficit.{u_1} : {E : Type u_1} → [DecidableEq E] → Tuza.PageGroup E → ℕ :=
+fun {E} [DecidableEq E] H => Tuza.nu H - Finset.card (Tuza.Components.best H)
+def Tuza.kappa.{u_1} : {V : Type u_1} → [DecidableEq V] → [Fintype V] → SimpleGraph V → ℕ :=
+fun {V} [DecidableEq V] [Fintype V] G => Finset.card (Tuza.Components.parts (Tuza.triangles G))
+def Tuza.supportRadius.{u_1} : {V : Type u_1} →
+  [DecidableEq V] → [Fintype V] → SimpleGraph V → Tuza.GroupFamily (Sym2 V) → ℕ :=
+fun {V} [DecidableEq V] [Fintype V] G F =>
+  sInf {k | ∃ X, X.card = k ∧ Tuza.packingNumber G ≤ 4 * (Tuza.incidentSupport F X).card}
+Tuza.coveringNumber_le_iff.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (G : SimpleGraph V) (k : ℕ) :
+  Tuza.coveringNumber G ≤ k ↔ ∃ C, Tuza.TriangleCover G C ∧ C.card ≤ k
+'Tuza.coveringNumber_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.mem_triangles.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (G : SimpleGraph V) {T : Finset (Sym2 V)} :
+  T ∈ Tuza.triangles G ↔ ∃ x y z, G.Adj x y ∧ G.Adj y z ∧ G.Adj z x ∧ T = Tuza.tri x y z
+'Tuza.mem_triangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.exists_packing.{u_1} {E : Type u_1} [DecidableEq E] (H : Finset (Finset E)) :
+  ∃ P, Tuza.IsPacking H P ∧ P.card = Tuza.nu H
+'Tuza.exists_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.external_triangle_of_max_score.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {T : Finset (Sym2 V)} (C : Tuza.ColorPlan G F)
+  (h : Tuza.IsFeasible (Tuza.triangles G) F)
+  (hmax : ∀ {L : Tuza.GroupFamily (Sym2 V)}, Tuza.IsFeasible (Tuza.triangles G) L → Tuza.score L ≤ Tuza.score F)
+  (ht : T ∈ Tuza.triangles G) (hn : C.Nonface T) (hc : Disjoint T C.compulsory) :
+  2 ≤ (T ∩ C.blue).card ∧ ∀ r ∈ T, C.Red r → C.Contact T
+'Tuza.ColorPlan.external_triangle_of_max_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.structured.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} (C : Tuza.ColorPlan G F) (h : Tuza.IsOptimal (Tuza.triangles G) F)
+  (hinj : C.DistinctInputs) :
+  (∀ T ∈ Tuza.triangles G, C.Contact T → ∃ S, {S} ∈ F ∧ ¬Disjoint T S) ∧
+    ∀ (S : Tuza.FullCut.Edges V),
+      {S} ∈ F →
+        ∀ (p : ↥S → Tuza.FullCut.Edges V) (k : ↥S → Sym2 V),
+          C.Transversal S p k →
+            ∃ s₀,
+              Tuza.ColorPlan.SinglePartner F S (p s₀) ∧
+                (Finset.univ.erase s₀).card = 2 ∧ ∃ f r d, C.Branch S s₀ p k f r d
+'Tuza.ColorPlan.structured' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.assign.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {S T : Finset (Sym2 V)}
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (hinj : C.DistinctInputs) {W : Finset (Sym2 V)} (hs : {S} ∈ F)
+  (ht : {T} ∈ F) (hds : C.Dispensable S W) (hdt : C.Dispensable T W) : S = T
+'Tuza.ColorPlan.assign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.two_book.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {S T U : Finset (Sym2 V)} {e e' f g r z d : Sym2 V} (C : Tuza.ColorPlan G F)
+  {l l' : Sym2 V} (h : Tuza.IsOptimal (Tuza.triangles G) F) (hinj : C.DistinctInputs) (hs : {S} ∈ F) (he : e ∈ S)
+  (he' : e' ∈ S) (ht : T ∈ Tuza.triangles G) (hu : U ∈ Tuza.triangles G) (hne : T ≠ U) (hT : T = {e, f, r})
+  (hU : U = {e', g, z}) {d' : Sym2 V} (hf : C.Calls f d) (hg : C.Calls g d') (hr : C.Red r) (hz : C.Red z)
+  (htg : C.Tag r l) (htg' : C.Tag z l') :
+  (e = e' → l ≠ l' ∧ Tuza.Apart d d') ∧ (e ≠ e' → l ≠ l' → C.Paired d d' ∧ Tuza.Apart f g)
+'Tuza.ColorPlan.two_book' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.base_spoke_class.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {S T U : Finset (Sym2 V)} {e e' f g r z d : Sym2 V} (C : Tuza.ColorPlan G F)
+  {l l' : Sym2 V} (h : Tuza.IsOptimal (Tuza.triangles G) F) (hs : {S} ∈ F) (he : e ∈ S) (he' : e' ∈ S) (hne : e ≠ e')
+  (ht : T ∈ Tuza.triangles G) (hu : U ∈ Tuza.triangles G) (hT : T = {e, f, r}) (hU : U = {e', g, z}) (hf : C.Calls f d)
+  (hr : C.Red r) (htag : C.Tag r l) (htag' : C.Tag z l') (hg : g ∈ Tuza.occupied (F \ C.B))
+  (hgn : g ∉ Tuza.core (F \ C.B)) : l = l'
+'Tuza.ColorPlan.base_spoke_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.base_rigid.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {x y z r d α β : V} {b i j : Tuza.PageGroup (Sym2 V)} {e : Sym2 V}
+  (C : Tuza.ColorPlan G F) {P U : Finset (Sym2 V)} {w t l l' : Sym2 V} (h : Tuza.IsOptimal (Tuza.triangles G) F)
+  (hs : {Tuza.tri x y z} ∈ F) (R : C.OrdinaryChoice x y d i j) (hx : s(β, α) = s(x, z))
+  (ht : Tuza.tri β α r ∈ Tuza.triangles G) (hb : b ∈ C.release) (hf : s(β, r) ∈ Tuza.fixedEdges b)
+  (he : e ∈ Tuza.closings G b) (hr : C.Red s(α, r)) (htr : C.Tag s(α, r) l) (hp : {P} ∈ F) (hpne : P ≠ Tuza.tri x y z)
+  (hu : U ∈ Tuza.triangles G) (hU : U = {s(y, z), w, t}) (hw : w ∈ P) (htt : C.Tag t l') (hl : l ≠ l') :
+  b = i ∧ β = x ∧ d ∈ e ∧ e ∈ Tuza.support j ∧ ∃ l, s(d, l) ∈ Tuza.fixedEdges j
+'Tuza.ColorPlan.base_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.strong_exclusion.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} (C : Tuza.ColorPlan G F) {S : Finset (Sym2 V)} {e f g : Sym2 V}
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (hinj : C.DistinctInputs) (hs : {S} ∈ F) (he : e ∈ S) (hf : f ∈ S)
+  (hg : g ∈ S) (hef : e ≠ f) (heg : e ≠ g) (hfg : f ≠ g) (hu : C.StrongBounds e f g) :
+  C.Eligible g ∧ (¬∃ T c, C.Incidence S T g c) ∧ ¬∃ i, C.Reserve g i
+'Tuza.ColorPlan.strong_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.fan_exclusion.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} (C : Tuza.ColorPlan G F) (h : Tuza.IsOptimal (Tuza.triangles G) F)
+  (hinj : C.DistinctInputs) {x y z u : V} (hs : {Tuza.tri z x y} ∈ F) (hx : C.HasBasicTip z x u)
+  (hy : C.HasBasicTip z y u) (hlong : Tuza.ColorPlan.Three (C.HasBasicTip x y)) (g : Sym2 V) :
+  g ∈ {s(z, x), s(z, y)} →
+    C.Eligible g ∧
+      (∀ (T : Tuza.FullCut.Edges V) (c : Sym2 V), C.Incidence (Tuza.tri z x y) T g c → T ∈ C.basicTriangles g) ∧
+        ¬∃ i, C.Reserve g i
+'Tuza.ColorPlan.fan_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.OmissionRule.inactive.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} (h : Tuza.IsOptimal (Tuza.triangles G) F)
+  (hinj : C.DistinctInputs) {E : Finset (Sym2 V)} (L : C.OmissionRule E) :
+  (∀ e ∈ E, ∀ f ∈ E, ∀ g ∈ E, {e, f, g} ∉ Tuza.triangles G) ∧
+    (∀ e ∈ E, ∀ f ∈ E, ∀ (g : Sym2 V), C.OrdinarySpoke g ∨ C.BlockEdge g → {e, f, g} ∉ Tuza.triangles G) ∧
+      ∀ e ∈ E,
+        ∀ (f : Sym2 V), C.BlockEdge f → ∀ (g : Sym2 V), C.OrdinarySpoke g ∨ C.BlockEdge g → {e, f, g} ∉ Tuza.triangles G
+'Tuza.ColorPlan.OmissionRule.inactive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.opposite_classes.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {x y z d : V} {i j : Tuza.PageGroup (Sym2 V)} {f g r t k l : Sym2 V}
+  (C : Tuza.ColorPlan G F) (h : Tuza.IsOptimal (Tuza.triangles G) F) (hs : {Tuza.tri x y z} ∈ F)
+  (R : C.OrdinaryChoice x y d i j) (ht : {s(x, z), f, r} ∈ Tuza.triangles G) (hu : {s(y, z), g, t} ∈ Tuza.triangles G)
+  (hf : C.OrdinarySpoke f) (hr : C.Tag r k) (ht' : C.Tag t l) (hg' : C.OrdinarySpoke g) : k = l
+'Tuza.ColorPlan.opposite_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.opposite_spoke.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {x y z d : V} {i j : Tuza.PageGroup (Sym2 V)} {f r k : Sym2 V}
+  (C : Tuza.ColorPlan G F) (h : Tuza.IsOptimal (Tuza.triangles G) F) (hs : {Tuza.tri x y z} ∈ F)
+  (R : C.OrdinaryChoice x y d i j) (ht : {s(x, z), f, r} ∈ Tuza.triangles G) (hf : C.OrdinarySpoke f) (hr : C.Tag r k)
+  (hother : Tuza.ColorPlan.Two (C.LooseKey s(y, z))) (hn : ¬C.LooseKey s(x, y) k) :
+  x ∈ f ∧ f ∈ Tuza.support i ∧ (f = s(x, d) ∨ ∀ p ∈ i, f ∈ p ∨ s(x, d) ∈ p)
+'Tuza.ColorPlan.opposite_spoke' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.opposite_basic_tip.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {x y z d u v : V} {i j : Tuza.PageGroup (Sym2 V)} {f g r t : Sym2 V}
+  (C : Tuza.ColorPlan G F) (h : Tuza.IsOptimal (Tuza.triangles G) F) (hs : {Tuza.tri x y z} ∈ F)
+  (R : C.OrdinaryChoice x y d i j) (hf : C.OrdinarySpoke f) (hg' : C.OrdinarySpoke g) (ha : C.BasicTipKey x z u r)
+  (hb : C.BasicTipKey y z v t) (hA : Tuza.tri x z u = {s(x, z), f, r}) (hB : Tuza.tri y z v = {s(y, z), g, t}) :
+  r = t ∧ u = v
+'Tuza.ColorPlan.opposite_basic_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.independent.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {S T R U W : Finset (Sym2 V)} {m n : Sym2 V} (C : Tuza.ColorPlan G F)
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (L : C.Regular S m R) (M : C.Regular T n U) (hne : S ≠ T)
+  (hc : C.Compatible m n R U) (hw : W ∈ Tuza.triangles G) (hcontact : C.Contact W) : Disjoint W S ∨ Disjoint W T
+'Tuza.ColorPlan.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.dominate_full.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} (C : Tuza.ColorPlan G F) {T R : Finset (Sym2 V)} {m w r : Sym2 V} {x y z d : V}
+  {P : Tuza.PageGroup (Sym2 V)} (h : Tuza.IsOptimal (Tuza.triangles G) F) (hs : {Tuza.tri x y z} ∈ F)
+  (B : C.Regular T m R) (hne : Tuza.tri x y z ≠ T) (hA : Tuza.tri x z d ∈ Tuza.triangles G)
+  (hd : s(z, d) ∉ Tuza.extended G F) (hP : P ∈ Tuza.books (F \ C.B)) (hp : s(x, d) ∈ Tuza.support P)
+  (hn : s(x, d) ∉ Tuza.core (F \ C.B)) (hw : w ∈ T) (hW : {s(y, z), w, r} ∈ Tuza.triangles G) (hr : C.Red r) :
+  s(y, d) ∈ T ∨ ∃ f ∈ R.erase m, f ∈ Tuza.support P ∧ f ≠ s(x, d) ∧ ∀ p ∈ P, f ∈ p ∨ s(x, d) ∈ p
+'Tuza.ColorPlan.dominate_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.dominate_page.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} (C : Tuza.ColorPlan G F) {x y z d : V} {P : Tuza.PageGroup (Sym2 V)}
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (hs : {Tuza.tri x y z} ∈ F) (hA : Tuza.tri x z d ∈ Tuza.triangles G)
+  (hd : s(z, d) ∉ Tuza.extended G F) (hP : P ∈ Tuza.books (F \ C.B)) (hp : s(x, d) ∈ Tuza.support P)
+  (hn : s(x, d) ∉ Tuza.core (F \ C.B)) :
+  ∃ p ∈ P,
+    s(x, d) ∉ p ∧
+      (∀ q ∈ P, q ≠ p → s(x, d) ∈ q) ∧
+        ∀ {T : Finset (Sym2 V)} {m : Sym2 V} {R : Finset (Sym2 V)} {w r k : Sym2 V},
+          C.Regular T m R →
+            Tuza.tri x y z ≠ T →
+              w ∈ T →
+                {s(y, z), w, r} ∈ Tuza.triangles G →
+                  C.Tag r k → s(y, d) ∈ T ∨ ∃ f ∈ R.erase m, f ∈ p ∧ ∀ q ∈ P, q ≠ p → f ∉ q
+'Tuza.ColorPlan.dominate_page' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.guard.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {S T R W : Finset (Sym2 V)} {m : Sym2 V} (C : Tuza.ColorPlan G F)
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (hinj : C.DistinctInputs) (L : C.Regular S m R) (ht : {T} ∈ F) (hne : S ≠ T)
+  (hw : ¬Disjoint W S) : ¬C.Dispensable T W
+'Tuza.ColorPlan.guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.bookclass.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {S R T U : Finset (Sym2 V)} {m e e' k l : Sym2 V} (C : Tuza.ColorPlan G F)
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (L : C.Regular S m R) (A : C.Incidence S T e k) (B : C.Incidence S U e' l)
+  (hem : e ≠ m) (he'm : e' ≠ m) (hne : e ≠ e') (ht : ¬Tuza.ColorPlan.SinglePartner F S T)
+  (hu : ¬Tuza.ColorPlan.SinglePartner F S U) : k = l
+'Tuza.ColorPlan.bookclass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.SpecialBooks.special.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F D : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {T : Finset (Sym2 V)} (M : C.SpecialBooks D)
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (ht : T ∈ Tuza.triangles G) (hb : ¬Disjoint T (Tuza.bases D))
+  (he : ¬T ⊆ Tuza.extended G F) : ¬Disjoint T (Tuza.bases (F \ C.B) \ Tuza.bases D)
+'Tuza.ColorPlan.SpecialBooks.special' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.SpecialBooks.full_extra.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F D : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {T : Finset (Sym2 V)} (M : C.SpecialBooks D)
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (ht : T ∈ Tuza.triangles G) (hb : ¬Disjoint T (Tuza.bases D))
+  (he : ¬T ⊆ Tuza.extended G F) : Disjoint T (Tuza.bases C.release) ∧ ¬Disjoint T (C.compulsory \ Tuza.bases D)
+'Tuza.ColorPlan.SpecialBooks.full_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.BookRows.type_zero.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {x y z d : V} {i j : Tuza.PageGroup (Sym2 V)}
+  (L : C.BookRows x y z d i j) (h : Tuza.IsOptimal (Tuza.triangles G) F) (h₀ : C.spokeType x y z = 0) :
+  C.AtMostOneBook x y z ∨ ∃ b ∈ C.B, Tuza.OnGroup b z ∧ C.MarkedRow x z b ∧ C.MarkedRow y z b
+'Tuza.ColorPlan.BookRows.type_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.BookRows.type_one.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {x y z d : V} {i j : Tuza.PageGroup (Sym2 V)}
+  (L : C.BookRows x y z d i j) (h : Tuza.IsOptimal (Tuza.triangles G) F) (h₁ : C.spokeType x y z = 1) :
+  C.AtMostOneBook x y z ∧
+    (∃ T, C.BasicSpoke s(x, z) T ∨ C.BasicSpoke s(y, z) T) ∧
+      ∀ (v : V) (p q : Tuza.PageGroup (Sym2 V)), C.OrdinaryChoice x y v p q → Tuza.tri x y v = Tuza.tri x y d
+'Tuza.ColorPlan.BookRows.type_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.BookRows.type_two.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {x y z d : V} {i j : Tuza.PageGroup (Sym2 V)}
+  (L : C.BookRows x y z d i j) (h : Tuza.IsOptimal (Tuza.triangles G) F) (h₂ : C.spokeType x y z = 2) :
+  ∃ u,
+    s(z, u) ∉ Tuza.extended G F ∧
+      C.SpokeAt x z u ∧
+        C.SpokeAt y z u ∧
+          (∀ (T : Finset (Sym2 V)), C.BookContact s(x, z) T ↔ T = Tuza.tri x z u) ∧
+            ∀ (T : Finset (Sym2 V)), C.BookContact s(y, z) T ↔ T = Tuza.tri y z u
+'Tuza.ColorPlan.BookRows.type_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.Giant.single_partner.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {S T : Finset (Sym2 V)} {f g m w r : Sym2 V}
+  {P : Tuza.PageGroup (Sym2 V)} (A : C.Giant S f g m w r P) (h : Tuza.IsOptimal (Tuza.triangles G) F)
+  (ht : T ∈ C.basicTriangles f) : Tuza.ColorPlan.SinglePartner F S T
+'Tuza.ColorPlan.Giant.single_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.PriorityJoin.merged_mixed.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {e k n s b : Sym2 V} {j : Tuza.PageGroup (Sym2 V)}
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (hinj : C.DistinctInputs) {u v w x y : V}
+  (J : C.PriorityJoin (Tuza.tri u v x) (Tuza.tri u w y) s(u, v) s(u, w) s(v, w))
+  (A : C.OptionSide (Tuza.tri u v x) s(u, v) e) (B : C.Giant (Tuza.tri u w y) s(u, w) k n b s j)
+  (hn : [u, v, w, x, y].Nodup) (hst : s ≠ s(v, w)) :
+  (C.exteriorBases e).card = 2 ∧
+    e = s(v, x) ∧
+      Tuza.tri v x w ∈ C.exteriorBases e ∧
+        k = s(w, y) ∧
+          Tuza.tri w y v ∈ C.baseTriangles k ∧
+            (∀ p ∈ Tuza.tri u w y, p ≠ s(u, w) → ∀ Y ∈ C.baseTriangles p, p = k ∧ Y = Tuza.tri w y v) ∧
+              ∀ Y ∈ C.exteriorBases e, Y ≠ Tuza.tri v x w → ∀ a ∈ Y, ∀ z ∈ a, ¬Tuza.OnGroup j z
+'Tuza.ColorPlan.PriorityJoin.merged_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.PriorityJoin.merged_issued_bc.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {e k m a : Sym2 V} {i : Tuza.PageGroup (Sym2 V)}
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (hinj : C.DistinctInputs) {u v w x y : V}
+  (J : C.PriorityJoin (Tuza.tri u v x) (Tuza.tri u w y) s(u, v) s(u, w) s(v, w)) (hn : [u, v, w, x, y].Nodup)
+  (D : C.Giant (Tuza.tri u v x) s(u, v) e m a s(v, w) i) (hd : ¬C.MarkedAdditions (Tuza.tri u v x) s(u, v))
+  (Z : C.OptionSide (Tuza.tri u w y) s(u, w) k) :
+  (C.exteriorBases k).card = 2 ∧ k = s(w, y) ∧ Tuza.tri w y v ∈ C.exteriorBases k
+'Tuza.ColorPlan.PriorityJoin.merged_issued_bc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.PriorityJoin.merged_issued_giant.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {e k m n s a b : Sym2 V} {i j : Tuza.PageGroup (Sym2 V)}
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (hinj : C.DistinctInputs) {u v w x y : V}
+  (J : C.PriorityJoin (Tuza.tri u v x) (Tuza.tri u w y) s(u, v) s(u, w) s(v, w))
+  (B : C.Giant (Tuza.tri u w y) s(u, w) k n b s j) (hn : [u, v, w, x, y].Nodup) (hst : s ≠ s(v, w))
+  (D : C.Giant (Tuza.tri u v x) s(u, v) e m a s(v, w) i) (hd : ¬C.MarkedAdditions (Tuza.tri u v x) s(u, v)) :
+  k = s(w, y) ∧
+    Tuza.tri w y v ∈ C.baseTriangles k ∧
+      ∀ p ∈ Tuza.tri u w y, p ≠ s(u, w) → ∀ Y ∈ C.baseTriangles p, p = k ∧ Y = Tuza.tri w y v
+'Tuza.ColorPlan.PriorityJoin.merged_issued_giant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.ShortSpoke.basic_page.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {S : Finset (Sym2 V)} {f g w r : Sym2 V}
+  {P : Tuza.PageGroup (Sym2 V)} (A : C.ShortSpoke S f g w r P) (h : Tuza.IsOptimal (Tuza.triangles G) F) :
+  (C.obligations f r).card ≤ 1
+'Tuza.ColorPlan.ShortSpoke.basic_page' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.ShortSpoke.fan_obligation.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {S : Finset (Sym2 V)} {f g w r t : Sym2 V}
+  {P Q R : Tuza.PageGroup (Sym2 V)} {x y z u : V} (A : C.ShortSpoke S f g w r P)
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (J : C.FanJoin x y z u Q R S f t) (hn : Q ≠ R) :
+  r = t ∧ {s(y, z), f, t} ∈ C.obligations f r
+'Tuza.ColorPlan.ShortSpoke.fan_obligation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.SpokeFan.long_single.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {T : Finset (Sym2 V)} {a x y u : V}
+  {P Q : Tuza.PageGroup (Sym2 V)} (A : C.SpokeFan a x y u P Q) (h : Tuza.IsOptimal (Tuza.triangles G) F)
+  (ht : T ∈ C.basicTriangles s(x, y)) : Tuza.ColorPlan.SinglePartner F (Tuza.tri a x y) T
+'Tuza.ColorPlan.SpokeFan.long_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.SpokeFan.no_common.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {a x y u a' x' y' u' : V} {t : Sym2 V}
+  {P Q P' Q' : Tuza.PageGroup (Sym2 V)} (A : C.SpokeFan a x y u P Q) (B : C.SpokeFan a' x' y' u' P' Q')
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (ht : t ∉ Tuza.extended G F)
+  (hw : {s(x, y), s(x', y'), t} ∈ Tuza.triangles G) : False
+'Tuza.ColorPlan.SpokeFan.no_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.FanJoin.no_priority.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {T : Finset (Sym2 V)} {a x y u : V} {g t : Sym2 V}
+  {P Q : Tuza.PageGroup (Sym2 V)} (J : C.FanJoin a x y u P Q T g t) (h : Tuza.IsOptimal (Tuza.triangles G) F)
+  (hpq : P ≠ Q) (hp : C.FanPriority T g) : False
+'Tuza.ColorPlan.FanJoin.no_priority' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.fan_guard.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {u x y a b : V} (C : Tuza.ColorPlan G F) (h : Tuza.IsOptimal (Tuza.triangles G) F)
+  (hinj : C.DistinctInputs) (hs : {Tuza.tri a x y} ∈ F) (A : C.FanLengths a x y u) (ht : {Tuza.tri x u b} ∈ F)
+  (hmate : ∃ Q, {Q} ∈ F ∧ s(y, u) ∈ Q) (hd : C.Dispensable (Tuza.tri x u b) (Tuza.tri a x u)) {p : V}
+  {i j : Tuza.PageGroup (Sym2 V)} : ¬C.OrdinaryChoice a y p i j
+'Tuza.ColorPlan.fan_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.NormalBlocks.preliminary.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {O B : Tuza.GroupFamily (Sym2 V)} (N : Tuza.NormalBlocks G O B) :
+  2 * Tuza.coveringNumber G + (Tuza.supplement G (B ∪ O)).card ≤
+      5 * Finset.card (B ∪ O) + Finset.card (Tuza.books (B ∪ O)) ∧
+    5 * Tuza.coveringNumber G + 7 * Tuza.Components.deficit (Tuza.triangles G) + (Tuza.supplement G (B ∪ O)).card ≤
+      13 * Tuza.packingNumber G
+'Tuza.NormalBlocks.preliminary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.IsOptimal.cover_spokes.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} (h : Tuza.IsOptimal (Tuza.triangles G) F) {B : Tuza.GroupFamily (Sym2 V)}
+  (hb : B ⊆ Tuza.books F) :
+  ∃ C,
+    ↑C ⊆ G.edgeSet ∧
+      C.card ≤ 6 * (Tuza.packingNumber G - Finset.card F) ∧
+        ∀ t ∈ Tuza.triangles G, t ⊆ Tuza.occupied B \ Tuza.core B → Finset.card (Tuza.touched B t) = 3 → ∃ e ∈ t, e ∈ C
+'Tuza.IsOptimal.cover_spokes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.IsOptimal.residual_six.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F B : Tuza.GroupFamily (Sym2 V)} (h : Tuza.IsOptimal (Tuza.triangles G) F) (hb : B ⊆ Tuza.books F) :
+  Tuza.tau (Tuza.residual (Tuza.triangles G) F B) ≤ 6 * (Tuza.packingNumber G - Finset.card F)
+'Tuza.IsOptimal.residual_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.Credits.MatrixLP.weak_duality.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J] {M : I → J → ℝ}
+  {a x : J → ℝ} {b z : I → ℝ} (hx : Tuza.Credits.MatrixLP.Primal M b x) (hz : Tuza.Credits.MatrixLP.Dual M a z) :
+  Tuza.Credits.MatrixLP.value b z ≤ Tuza.Credits.MatrixLP.value a x
+'Tuza.Credits.MatrixLP.weak_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.Credits.MatrixLP.duality.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J] (M : I → J → ℝ)
+  (a : J → ℝ) (b : I → ℝ) (hm : ∀ (i : I) (j : J), 0 ≤ M i j) (hr : ∀ (i : I), ∃ j, 0 < M i j) (ha : ∀ (j : J), 0 < a j)
+  (hb : ∀ (i : I), 0 < b i) :
+  ∃ x z,
+    Tuza.Credits.MatrixLP.Primal M b x ∧
+      Tuza.Credits.MatrixLP.Dual M a z ∧
+        Tuza.Credits.MatrixLP.value a x = Tuza.Credits.MatrixLP.value b z ∧
+          (∀ (y : J → ℝ),
+              Tuza.Credits.MatrixLP.Primal M b y → Tuza.Credits.MatrixLP.value a x ≤ Tuza.Credits.MatrixLP.value a y) ∧
+            ∀ (u : I → ℝ),
+              Tuza.Credits.MatrixLP.Dual M a u → Tuza.Credits.MatrixLP.value b u ≤ Tuza.Credits.MatrixLP.value b z
+'Tuza.Credits.MatrixLP.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.Credits.regular_duality.{u_1, u_2, u_3} {S : Type u_1} {E : Type u_2} {R : Type u_3} [Fintype S] [Fintype R]
+  [DecidableEq S] [DecidableEq E] [Fintype E] (owner : R → S) (e f : R → E) (hd : ∀ (r : R), e r ≠ f r) :
+  ∃ y w z,
+    (∀ (s : S), 0 ≤ y s) ∧
+      (∀ (a : E), 0 ≤ w a) ∧
+        (∀ (r : R), 1 ≤ y (owner r) + w (e r) + w (f r)) ∧
+          (∀ (r : R), 0 ≤ z r) ∧
+            (∀ (s : S), Tuza.Credits.mass owner z s ≤ 1 / 2) ∧
+              (∀ (a : E), Tuza.Credits.usage e f z a ≤ 1) ∧ (∑ s, y s) / 2 + ∑ a, w a = ∑ s, Tuza.Credits.mass owner z s
+'Tuza.Credits.regular_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.RegularIndex.overlap_regular.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} (X : C.RegularIndex) (K : C.BlockKit) (P : X.Plans)
+  (Q : X.Orders) (h : Tuza.IsOptimal (Tuza.triangles G) F) (hi : C.DistinctInputs) :
+  have R := (X.lists h hi).repairs P;
+  30 * ↑X.sites.card + ↑X.sites.card / 4 ≤
+    44 * (↑R.omitEdges.card - ↑R.buy.card) + (116 * ↑X.sites.card - X.expected K P Q) + ∑ s, X.avgIn P Q s
+'Tuza.ColorPlan.RegularIndex.overlap_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.CommonContact.base_opposite.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {S T R : Finset (Sym2 V)} {m a b r f t g d : Sym2 V}
+  (W : C.CommonContact S T a b r) (h : Tuza.IsOptimal (Tuza.triangles G) F) (hr : r ∉ Tuza.extended G F)
+  (L : C.Regular T m R) (hs : Disjoint R (Tuza.supplement G F)) (hf : f ∈ S) (hfa : f ≠ a) (hc : C.Calls g d)
+  (ht : t ∉ Tuza.extended G F) (hJ : {f, g, t} ∈ Tuza.triangles G) (hrt : r ≠ t) :
+  ∃ x ∈ R.erase m, Tuza.Opposed (F \ C.B) d x
+'Tuza.ColorPlan.CommonContact.base_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.paired_full.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {a x y u : V} (h : Tuza.IsOptimal (Tuza.triangles G) F)
+  (hs : {Tuza.tri a x y} ∈ F) (hx : C.HasBasicTip a x u) (hy : C.HasBasicTip a y u)
+  (hl : Tuza.ColorPlan.Two (C.HasBasicTip x y)) :
+  C.fullTriangles s(a, x) = C.basicTriangles s(a, x) ∧ C.fullTriangles s(a, y) = C.basicTriangles s(a, y)
+'Tuza.ColorPlan.paired_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.FanJoin.book_red.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {T : Finset (Sym2 V)} {e g b r t : Sym2 V} {a x y u : V}
+  {P Q : Tuza.PageGroup (Sym2 V)} (J : C.FanJoin a x y u P Q T g t) (h : Tuza.IsOptimal (Tuza.triangles G) F)
+  (hpq : P ≠ Q) (he : e ∈ T) (heg : e ≠ g) (hr : r ∉ Tuza.extended G F) (hw : {e, b, r} ∈ Tuza.triangles G)
+  (hb : C.OrdinarySpoke b ∨ ∃ d, C.Calls b d) : r = t
+'Tuza.ColorPlan.FanJoin.book_red' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.SpokeFan.two_regular.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {a x y u : V} {P Q : Tuza.PageGroup (Sym2 V)}
+  (A : C.SpokeFan a x y u P Q) (h : Tuza.IsOptimal (Tuza.triangles G) F) (hpq : P ≠ Q) :
+  (C.regularAlong (Tuza.tri a x y) s(x, y)).card ≤ 2
+'Tuza.ColorPlan.SpokeFan.two_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.ShortSpoke.six_cap.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {S : Finset (Sym2 V)} {f g w r : Sym2 V}
+  {P : Tuza.PageGroup (Sym2 V)} (A : C.ShortSpoke S f g w r P) (h : Tuza.IsOptimal (Tuza.triangles G) F)
+  (X : C.RegularIndex) (B : X.Plans) : ∑ i ∈ X.nonObligationNeighbors S f r, Tuza.Credits.RegularPlan.p B i ≤ 6
+'Tuza.ColorPlan.ShortSpoke.six_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.ShortSpoke.four_cap.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {S : Finset (Sym2 V)} {f g w r : Sym2 V}
+  {P : Tuza.PageGroup (Sym2 V)} (A : C.ShortSpoke S f g w r P) (h : Tuza.IsOptimal (Tuza.triangles G) F)
+  (X : C.RegularIndex) (B : X.Plans) (hu : (C.longObligations f r).Nonempty) :
+  ∑ i ∈ X.nonObligationNeighbors S f r, Tuza.Credits.RegularPlan.p B i ≤ 4
+'Tuza.ColorPlan.ShortSpoke.four_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.CommonContact.overlap_guard.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {S T R : Finset (Sym2 V)} {f g t e : Sym2 V}
+  (W : C.CommonContact S T f g t) (h : Tuza.IsOptimal (Tuza.triangles G) F) (hinj : C.DistinctInputs)
+  (ht : t ∉ Tuza.extended G F) (hd : C.Dispensable T {f, g, t}) (he : e ∈ S) (hef : e ≠ f) (ha : C.BasicSpoke e R) :
+  ∃ e' ∈ S, e' ≠ f ∧ ∃ p', C.OrdinarySpoke p' ∧ {e', p', t} ∈ Tuza.triangles G
+'Tuza.ColorPlan.CommonContact.overlap_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.GuardCertificate.no_disjoint.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {f a d r b e s p l t : Sym2 V} {u v w x y : V}
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (hinj : C.DistinctInputs) (J : C.GuardLink u v x w y)
+  (B : C.GuardCertificate u v x w y a d r b e s) (U : C.SideBase (Tuza.tri u v x) s(u, v) f p l t)
+  (ht : t ∉ Tuza.extended G F) (hW : Disjoint {f, p, t} (Tuza.tri u v w)) (hH : Disjoint {f, p, t} {s(u, y), a, r})
+  (hI : Disjoint {f, p, t} {s(w, y), b, s}) : False
+'Tuza.ColorPlan.GuardCertificate.no_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.GuardCertificate.outer_tip.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {a d r b e s p l t : Sym2 V} {u v w x y z : V}
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (hinj : C.DistinctInputs) (J : C.GuardLink u v x w y)
+  (B : C.GuardCertificate u v x w y a d r b e s) (hn : [u, v, w, x, y].Nodup)
+  (U : C.SideBase (Tuza.tri u v x) s(u, v) s(v, x) p l t) (ht : t ∉ Tuza.extended G F)
+  (hu : {s(v, x), p, t} = Tuza.tri v x z) : z = w ∨ z = y
+'Tuza.ColorPlan.GuardCertificate.outer_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.GuardCertificate.unique.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {f a d r b e s p l t q k m : Sym2 V} {u v w x y : V}
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (hinj : C.DistinctInputs) (J : C.GuardLink u v x w y)
+  (B : C.GuardCertificate u v x w y a d r b e s) (hn : [u, v, w, x, y].Nodup)
+  (U : C.SideBase (Tuza.tri u v x) s(u, v) f p l t) (W : C.SideBase (Tuza.tri u v x) s(u, v) f q k m)
+  (ht : t ∉ Tuza.extended G F) (hm : m ∉ Tuza.extended G F) (hempty : f = s(v, x) → C.basicTriangles s(u, x) = ∅) :
+  t = m
+'Tuza.ColorPlan.GuardCertificate.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.CommonContact.guard_pair.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {S T : Finset (Sym2 V)} {f g r e p l t q k : Sym2 V}
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (hinj : C.DistinctInputs) (W : C.CommonContact S T f g t)
+  (ht : t ∉ Tuza.extended G F) (hd : C.Dispensable T {f, g, t}) (U : C.SideBase S f e p l r) (A : C.ExteriorOption f r)
+  (P : C.Paired l k) (hk : C.Calls q k) : False
+'Tuza.ColorPlan.CommonContact.guard_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.PriorityJoin.unshared_long.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {S T : Finset (Sym2 V)}
+  {e f g d k l m r s t a b p q : Sym2 V} {i j : Tuza.PageGroup (Sym2 V)} (h : Tuza.IsOptimal (Tuza.triangles G) F)
+  (hinj : C.DistinctInputs) (J : C.PriorityJoin S T f g t) (A : C.Giant S f e m a r i) (U : C.SideBase S f p q d l)
+  (B : C.ShortSpoke T g k b s j) (hrt : r ≠ t) (hlt : l ≠ t) (hl : l ∉ Tuza.extended G F)
+  (H : C.LongEndpoint T g k b s t j) :
+  ¬C.PairedShortKeys T g s ∧ (C.OriginalShort T g k ∧ s = l ∨ s = r ∧ C.SameShort f g k r b d)
+'Tuza.ColorPlan.PriorityJoin.unshared_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.Giant.unshared_regular.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {S : Finset (Sym2 V)} {e f d l m r a p q : Sym2 V}
+  {i : Tuza.PageGroup (Sym2 V)} (h : Tuza.IsOptimal (Tuza.triangles G) F) (hinj : C.DistinctInputs)
+  (A : C.Giant S f e m a r i) (U : C.SideBase S f p q d l) (hl : l ∉ Tuza.extended G F) :
+  (C.unsharedRegular S f r l).card ≤ 3 ∧
+    (¬Tuza.Apart r f → (C.unsharedRegular S f r l).card ≤ 2) ∧
+      (C.TightLong f r d → (C.unsharedRegular S f r l).card ≤ 1)
+'Tuza.ColorPlan.Giant.unshared_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.RegularIndex.count_enabled.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {S : Finset (Sym2 V)} {f l r : Sym2 V} (I : C.RegularIndex)
+  (B : I.Plans) (hf : Tuza.IsFeasible (Tuza.triangles G) F) :
+  (I.enabledUnshared B S f r l).card ≤ (C.unsharedRegular S f r l).card
+'Tuza.ColorPlan.RegularIndex.count_enabled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.MultipleHigh.book_red.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {S T : Finset (Sym2 V)} {e f g k s t b : Sym2 V}
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (hinj : C.DistinctInputs) (X : C.MultipleHigh S f e t)
+  (J : C.PriorityJoin S T f g t) (B : C.SideContact T g k b s) (hs : s ∉ Tuza.extended G F)
+  (hb : C.OrdinarySpoke b ∨ ∃ l, C.Calls b l) : s = t
+'Tuza.ColorPlan.MultipleHigh.book_red' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.MultipleHigh.indispensable.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {S T : Finset (Sym2 V)} {e f g t : Sym2 V}
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (hinj : C.DistinctInputs) (X : C.MultipleHigh S f e t)
+  (J : C.PriorityJoin S T f g t) : ¬C.Dispensable T {f, g, t}
+'Tuza.ColorPlan.MultipleHigh.indispensable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.MultipleHigh.no_L.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {S T : Finset (Sym2 V)} {e f g k r t : Sym2 V}
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (hinj : C.DistinctInputs) (X : C.MultipleHigh S f e t)
+  (J : C.PriorityJoin S T f g t) (L : C.PriorityL T g k r) : False
+'Tuza.ColorPlan.MultipleHigh.no_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.ThirdGrowth.shared_R.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {S T : Finset (Sym2 V)} {f g r t a b d l m n : Sym2 V}
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (hi : C.DistinctInputs) (A : C.ThirdGrowth S f g m r)
+  (H : C.SideBase S f m a d r) (J : C.SideBase S f g b l t) (W : C.CommonContact S T f n t)
+  (ht : t ∉ Tuza.extended G F) : Tuza.ColorPlan.ThirdGrowth.PermissionAt C S T f n t d g r
+'Tuza.ColorPlan.ThirdGrowth.shared_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.ThirdGrowth.retained_grant.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {S R : Finset (Sym2 V)} {f g r t a b d l m : Sym2 V}
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (hi : C.DistinctInputs) (A : C.ThirdGrowth S f g m r)
+  (H : C.SideBase S f m a d r) (J : C.SideBase S f g b l t) (hu : R ∈ C.basicTriangles f) (hd : ¬C.Dispensable S R) :
+  ∃ T n, R = {f, n, t} ∧ Tuza.ColorPlan.ThirdGrowth.PermissionAt C S T f n t d g r
+'Tuza.ColorPlan.ThirdGrowth.retained_grant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.RegularIndex.MultipleRow.priority_joint16.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V]
+  {f p q : Sym2 V} (hp : p ≠ f) (hq : q ≠ f) :
+  1 / 3 ≤
+    Tuza.ColorPlan.RegularIndex.MultipleRow.chance16 fun w s =>
+      Tuza.ColorPlan.RegularIndex.MultipleRow.compare16 f p w s ∧
+        Tuza.ColorPlan.RegularIndex.MultipleRow.compare16 f q w s
+'Tuza.ColorPlan.RegularIndex.MultipleRow.priority_joint16' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.RegularIndex.Direct22.Groups.SharedRow.available_shared.{v} {V : Type v} [DecidableEq V] [Fintype V]
+  {G : SimpleGraph V} {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {f g m a l r : Sym2 V}
+  {X : C.RegularIndex} {i : Fin (Tuza.singleCount F)} {t d : Sym2 V} (h : Tuza.IsOptimal (Tuza.triangles G) F)
+  (hi : C.DistinctInputs) (K : C.BlockKit) (P : X.Plans) {b₀ : Sym2 V} (A : C.ThirdGrowth (X.entry i) f g m r)
+  (H : C.SideBase (X.entry i) f m a d r) (J : C.SideBase (X.entry i) f g b₀ l t) :
+  Tuza.ColorPlan.RegularIndex.Direct22.Groups.Available h K P i
+'Tuza.ColorPlan.RegularIndex.Direct22.Groups.SharedRow.available_shared' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Tuza.ColorPlan.RegularIndex.Direct22.Groups.Registry.make.{v} {V : Type v} [DecidableEq V] [Fintype V]
+  {G : SimpleGraph V} {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {X : C.RegularIndex}
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (hi : C.DistinctInputs) (K : C.BlockKit) (P : X.Plans)
+  (hr : ∀ i ∈ Tuza.ColorPlan.RegularIndex.Draft14.late X, Tuza.ColorPlan.RegularIndex.Draft14.LateRow X i) :
+  ∃ L R, R.works h K P
+'Tuza.ColorPlan.RegularIndex.Direct22.Groups.Registry.make' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.RegularIndex.Direct22.Groups.Registry.design.{v} {V : Type v} [DecidableEq V] [Fintype V]
+  {G : SimpleGraph V} {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {X : C.RegularIndex}
+  {L : Tuza.ColorPlan.RegularIndex.Direct22.Groups X}
+  {v₀ : Tuza.ColorPlan.RegularIndex.JointDraw V → Tuza.ColorPlan.RegularIndex.Draft14.Supply F}
+  {long : Fin (Tuza.singleCount F) → Tuza.FullCut.Edges V → Prop} [Nonempty V] (h : Tuza.IsOptimal (Tuza.triangles G) F)
+  (hi : C.DistinctInputs) (R : L.Registry) (P : X.Plans) (hs : L.ForEarly v₀)
+  (hv : Tuza.ColorPlan.RegularIndex.Draft14.validLong X long) :
+  ∃ W₀ μ N Q, W₀.U = R.calls ∧ W₀.pre = R.pre W₀ μ ∧ R.Designed h P W₀ v₀ long μ N Q
+'Tuza.ColorPlan.RegularIndex.Direct22.Groups.Registry.design' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.RegularIndex.Direct22.Groups.Registry.budget.{v} {V : Type v} [DecidableEq V] [Fintype V]
+  {G : SimpleGraph V} {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {X : C.RegularIndex} {K : C.BlockKit}
+  {L : Tuza.ColorPlan.RegularIndex.Direct22.Groups X} {O : ↥L.other → Tuza.ColorPlan.RegularIndex.Direct22.Omission V}
+  {q : ↥L.other → ℝ} {M : ↥L.other → X.Orders} {Q : Tuza.FullCut.Edges V → X.Orders}
+  {N : Tuza.FullCut.Edges V → Tuza.Requests.Neighbor} {long : Fin (Tuza.singleCount F) → Tuza.FullCut.Edges V → Prop}
+  {v₀ : Tuza.ColorPlan.RegularIndex.JointDraw V → Tuza.ColorPlan.RegularIndex.Draft14.Supply F}
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (P : X.Plans) (R : L.Registry)
+  (W₀ : Tuza.ColorPlan.RegularIndex.Draft14.Direct20.Wire X)
+  (μ : ↥L.other → Tuza.ColorPlan.RegularIndex.Direct22.Groups.Moves V) (hu : W₀.U = R.calls) (hp : W₀.pre = R.pre W₀ μ)
+  (hc :
+    ∀ (a : ↥L.other),
+      Tuza.ColorPlan.RegularIndex.Direct22.Groups.Local (R.row a) h K P W₀ R.paired (μ a) v₀ long (O a) (q a) (M a))
+  (hb : ∀ (T : Tuza.FullCut.Edges V), R.massBound W₀ μ h N P Q T) :
+  ∑ a, q a + X.totalOrders P (Tuza.ColorPlan.RegularIndex.Direct22.Groups.Registry.combine X M Q) +
+      (W₀.policy h).price ≤
+    86 * ↑L.other.card + L.credit N
+'Tuza.ColorPlan.RegularIndex.Direct22.Groups.Registry.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.RegularIndex.Direct22.Groups.Registry.secure.{v} {V : Type v} [DecidableEq V] [Fintype V]
+  {G : SimpleGraph V} {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {X : C.RegularIndex}
+  {L : Tuza.ColorPlan.RegularIndex.Direct22.Groups X} {K : C.BlockKit}
+  {N : Tuza.FullCut.Edges V → Tuza.Requests.Neighbor} {O : ↥L.other → Tuza.ColorPlan.RegularIndex.Direct22.Omission V}
+  {q : ↥L.other → ℝ} {M : ↥L.other → X.Orders} {Q : Tuza.FullCut.Edges V → X.Orders}
+  {v₀ : Tuza.ColorPlan.RegularIndex.JointDraw V → Tuza.ColorPlan.RegularIndex.Draft14.Supply F}
+  {long : Fin (Tuza.singleCount F) → Tuza.FullCut.Edges V → Prop} (h : Tuza.IsOptimal (Tuza.triangles G) F)
+  (P : X.Plans) (R : L.Registry) (W₀ : Tuza.ColorPlan.RegularIndex.Draft14.Direct20.Wire X)
+  (μ : ↥L.other → Tuza.ColorPlan.RegularIndex.Direct22.Groups.Moves V)
+  (hl : Tuza.ColorPlan.RegularIndex.Draft14.validLong X long)
+  (hc :
+    ∀ (a : ↥L.other),
+      Tuza.ColorPlan.RegularIndex.Direct22.Groups.Local (R.row a) h K P W₀ R.paired (μ a) v₀ long (O a) (q a) (M a))
+  (hg : ∀ (T : Tuza.FullCut.Edges V), R.Guards μ N h P W₀ v₀ long Q T) (w : Tuza.ColorPlan.RegularIndex.JointDraw V)
+  (s : Tuza.ColorPlan.RegularIndex.Draft14.Coin V) (b : Bool) (i : Fin (Tuza.singleCount F))
+  (hi : i ∈ Tuza.ColorPlan.RegularIndex.Draft14.late X) (T : Tuza.FullCut.Edges V) (e k : Sym2 V)
+  (I : C.Incidence (X.entry i) T e k)
+  (hd : Tuza.ColorPlan.RegularIndex.Direct15.Pair.owed R.paired (W₀.policy h) P v₀ long w s i T b)
+  (hm : L.remaining N O w s b T) :
+  X.ToRegular i T ∧ X.fulfills i T (Tuza.ColorPlan.RegularIndex.Direct22.Groups.Registry.combine X M Q) b
+'Tuza.ColorPlan.RegularIndex.Direct22.Groups.Registry.secure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.RegularIndex.Direct22.Groups.Registry.realize.{v} {V : Type v} [DecidableEq V] [Fintype V]
+  {G : SimpleGraph V} {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {X : C.RegularIndex} [Nonempty V]
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (hi : C.DistinctInputs) (K : C.BlockKit) (P : X.Plans)
+  (hr : ∀ i ∈ Tuza.ColorPlan.RegularIndex.Draft14.late X, Tuza.ColorPlan.RegularIndex.Draft14.LateRow X i) :
+  Tuza.ColorPlan.RegularIndex.Direct22.Groups.realizedP h X K P
+'Tuza.ColorPlan.RegularIndex.Direct22.Groups.Registry.realize' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Tuza.ColorPlan.RegularIndex.Direct22.paired_bill.{v} {V : Type v} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {X : C.RegularIndex}
+  (h : Tuza.IsOptimal (Tuza.triangles G) F) (hi : C.DistinctInputs) (K : C.BlockKit) (P : X.Plans)
+  (E : Finset (Fin (Tuza.singleCount F))) (hE : E ⊆ Tuza.ColorPlan.RegularIndex.Draft14.late X)
+  (H :
+    ∀ (long : Fin (Tuza.singleCount F) → Tuza.FullCut.Edges V → Prop),
+      Tuza.ColorPlan.RegularIndex.Draft14.validLong X long →
+        ∃ L W₀ N O q v₀ M, Tuza.ColorPlan.RegularIndex.Direct22.Groups.ChoicesP E L W₀ h K P N O q long v₀ M) :
+  ∃ A, Tuza.Cut.IntegerBill 21 (24 * ↑(Tuza.packingNumber G)) fun x => A.rule.count true (Tuza.Cut.color x)
+'Tuza.ColorPlan.RegularIndex.Direct22.paired_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.RegularIndex.Direct22.Groups.paymentP.{v} {V : Type v} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {X : C.RegularIndex} {K : C.BlockKit}
+  {h : Tuza.IsOptimal (Tuza.triangles G) F} {P : X.Plans} (hi : C.DistinctInputs)
+  (H : Tuza.ColorPlan.RegularIndex.Direct22.Groups.realizedP h X K P) :
+  ∃ A, Tuza.Cut.IntegerBill 21 (24 * ↑(Tuza.packingNumber G)) fun x => A.rule.count true (Tuza.Cut.color x)
+'Tuza.ColorPlan.RegularIndex.Direct22.Groups.paymentP' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.RegularIndex.Direct22.Groups.Registry.build.{v} {V : Type v} [DecidableEq V] [Fintype V]
+  (G : SimpleGraph V) (hn : 0 < Tuza.packingNumber G) : Tuza.Draft23Build G 21 24
+'Tuza.ColorPlan.RegularIndex.Direct22.Groups.Registry.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.RegularIndex.Balanced.summation22.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {X : C.RegularIndex} {K : C.BlockKit} {P : X.Plans}
+  (A : X.Balanced K P) :
+  A.rule.weight - Tuza.ColorPlan.RegularIndex.Balanced.furtherReleases X - 44 * A.netOmissions + ↑X.sites.card / 4 ≤
+    86 * ↑(Tuza.singleCount F) + 14 * ↑(Finset.card C.release)
+'Tuza.ColorPlan.RegularIndex.Balanced.summation22' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.ColorPlan.RegularIndex.Balanced.overlap_target22.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V]
+  {G : SimpleGraph V} {F : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G F} {X : C.RegularIndex} {K : C.BlockKit}
+  {P : X.Plans} (A : X.Balanced K P) :
+  30 * ↑(Tuza.singleCount F) + ↑X.sites.card / 4 ≤
+    44 * A.netOmissions + 116 * A.saving22 + 14 * ↑(Finset.card C.release)
+'Tuza.ColorPlan.RegularIndex.Balanced.overlap_target22' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Tuza.Manuscript.Rows.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  (O B : Tuza.GroupFamily (Sym2 V)) {C : Tuza.ColorPlan G (B ∪ O)} {K : C.BlockKit} {X : C.RegularIndex} {P : X.Plans}
+  (A : X.Balanced K P) (D : Tuza.PaidCover (Tuza.triangles G))
+  (U : Bool → Fin 1 → Tuza.Signs.Cube (Fintype.card V) → Tuza.PaidCover (Tuza.triangles G)) : Prop
+number of parameters: 13
+fields:
+  Tuza.Manuscript.Rows.deterministic : D.bill ≤
+      3 * ↑(Finset.card (B ∪ O)) - 2 * ↑(Finset.card (Tuza.books (B ∪ O))) + ↑(Tuza.supplement G (B ∪ O)).card +
+          6 * ↑(Tuza.Components.deficit (Tuza.triangles G)) -
+        A.netOmissions
+  Tuza.Manuscript.Rows.cut : 18 / 29 * Tuza.meanBill (U true) + 11 / 29 * Tuza.meanBill (U false) ≤
+      3 * ↑(Finset.card (Tuza.books (B ∪ O))) + 3 * ↑(Tuza.singleCount (B ∪ O)) / 2 + ↑(Tuza.singleCount (B ∪ O)) -
+            ↑(Finset.card C.release) / 2 -
+          11 / 29 * ↑(Tuza.inputless G O B).card -
+        A.saving22
+  Tuza.Manuscript.Rows.target : 30 * ↑(Tuza.singleCount (B ∪ O)) + ↑X.sites.card / 4 ≤
+      44 * A.netOmissions + 116 * A.saving22 + 14 * ↑(Finset.card C.release)
+  Tuza.Manuscript.Rows.localCount : ∀ (i : Fin 1), Tuza.PaidHeads (B ∪ O) 21 30 (U true i)
+  Tuza.Manuscript.Rows.constant : ∀ (i : Fin 1) (b : Bool), 3 * ↑(Tuza.packingNumber G) ≤ (U true i fun x => b).bill
+constructor:
+  Tuza.Manuscript.Rows.mk.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+    {O B : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G (B ∪ O)} {K : C.BlockKit} {X : C.RegularIndex} {P : X.Plans}
+    {A : X.Balanced K P} {D : Tuza.PaidCover (Tuza.triangles G)}
+    {U : Bool → Fin 1 → Tuza.Signs.Cube (Fintype.card V) → Tuza.PaidCover (Tuza.triangles G)}
+    (deterministic :
+      D.bill ≤
+        3 * ↑(Finset.card (B ∪ O)) - 2 * ↑(Finset.card (Tuza.books (B ∪ O))) + ↑(Tuza.supplement G (B ∪ O)).card +
+            6 * ↑(Tuza.Components.deficit (Tuza.triangles G)) -
+          A.netOmissions)
+    (cut :
+      18 / 29 * Tuza.meanBill (U true) + 11 / 29 * Tuza.meanBill (U false) ≤
+        3 * ↑(Finset.card (Tuza.books (B ∪ O))) + 3 * ↑(Tuza.singleCount (B ∪ O)) / 2 + ↑(Tuza.singleCount (B ∪ O)) -
+              ↑(Finset.card C.release) / 2 -
+            11 / 29 * ↑(Tuza.inputless G O B).card -
+          A.saving22)
+    (target :
+      30 * ↑(Tuza.singleCount (B ∪ O)) + ↑X.sites.card / 4 ≤
+        44 * A.netOmissions + 116 * A.saving22 + 14 * ↑(Finset.card C.release))
+    (localCount : ∀ (i : Fin 1), Tuza.PaidHeads (B ∪ O) 21 30 (U true i))
+    (constant : ∀ (i : Fin 1) (b : Bool), 3 * ↑(Tuza.packingNumber G) ≤ (U true i fun x => b).bill) :
+    Tuza.Manuscript.Rows O B A D U
+Tuza.Manuscript.rows.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {O B : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G (B ∪ O)} (N : Tuza.NormalBlocks G O B)
+  (hn : 0 < Tuza.packingNumber G) (hb : C.B = B)
+  (hm : C.marks = Finset.biUnion B (Tuza.blockSet G) \ Tuza.supplement G O)
+  (hr : Finset.card C.release = (Tuza.supplement G O).card) (hi : C.DistinctInputs) (K : C.BlockKit)
+  (X : C.RegularIndex) (P : X.Plans) : ∃ A D U, Tuza.Manuscript.Rows O B A D U
+'Tuza.Manuscript.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.Manuscript.Rows.combine.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {O B : Tuza.GroupFamily (Sym2 V)} {C : Tuza.ColorPlan G (B ∪ O)} {K : C.BlockKit} {X : C.RegularIndex} {P : X.Plans}
+  (N : Tuza.NormalBlocks G O B) {A : X.Balanced K P} {D : Tuza.PaidCover (Tuza.triangles G)}
+  {U : Bool → Fin 1 → Tuza.Signs.Cube (Fintype.card V) → Tuza.PaidCover (Tuza.triangles G)}
+  (H : Tuza.Manuscript.Rows O B A D U) : Tuza.LocalBills23 G (B ∪ O) 21 30 (Tuza.NormalBlocks.retained22 O B X)
+'Tuza.Manuscript.Rows.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Tuza.PaidCover.{u_1} {E : Type u_1} (H : Finset (Finset E)) : Type u_1
+number of parameters: 2
+fields:
+  Tuza.PaidCover.edges : Finset E
+  Tuza.PaidCover.covers : Tuza.IsCover H self.edges
+  Tuza.PaidCover.bill : ℝ
+  Tuza.PaidCover.pays : ↑self.edges.card ≤ self.bill
+constructor:
+  Tuza.PaidCover.mk.{u_1} {E : Type u_1} {H : Finset (Finset E)} (edges : Finset E) (covers : Tuza.IsCover H edges)
+    (bill : ℝ) (pays : ↑edges.card ≤ bill) : Tuza.PaidCover H
+def Tuza.Cut.IntegerBill : {m : ℕ} → ℕ → ℝ → (Tuza.Signs.Cube m → ℝ) → Prop :=
+fun {m} D B f =>
+  ∃ k s g,
+    ↑k ≤ B ∧
+      (∀ (j : Fin k), (s j).card ≤ D) ∧
+        (∀ (j : Fin k) (x y : Tuza.Signs.Cube m), (∀ l ∈ s j, x l = y l) → g j x = g j y) ∧
+          ∀ (x : Tuza.Signs.Cube m), f x = ∑ j, ↑(g j x)
+structure Tuza.PaidHeads.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  (F : Tuza.GroupFamily (Sym2 V)) (d : ℕ) (L : ℝ)
+  (U : Tuza.Signs.Cube (Fintype.card V) → Tuza.PaidCover (Tuza.triangles G)) : Prop
+number of parameters: 8
+fields:
+  Tuza.PaidHeads.counts : Tuza.Cut.IntegerBill d (L * ↑(Tuza.packingNumber G)) fun x => (U x).bill
+  Tuza.PaidHeads.buys : ∀ (x : Tuza.Signs.Cube (Fintype.card V)),
+      ∀ e ∈ Tuza.occupied F, (∀ v ∈ e, x ((Fintype.equivFin V) v) = true) → e ∈ (U x).edges
+constructor:
+  Tuza.PaidHeads.mk.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V} {F : Tuza.GroupFamily (Sym2 V)}
+    {d : ℕ} {L : ℝ} {U : Tuza.Signs.Cube (Fintype.card V) → Tuza.PaidCover (Tuza.triangles G)}
+    (counts : Tuza.Cut.IntegerBill d (L * ↑(Tuza.packingNumber G)) fun x => (U x).bill)
+    (buys :
+      ∀ (x : Tuza.Signs.Cube (Fintype.card V)),
+        ∀ e ∈ Tuza.occupied F, (∀ v ∈ e, x ((Fintype.equivFin V) v) = true) → e ∈ (U x).edges) :
+    Tuza.PaidHeads F d L U
+def Tuza.LocalBills23.{u_1} : {V : Type u_1} →
+  [DecidableEq V] → [Fintype V] → SimpleGraph V → Tuza.GroupFamily (Sym2 V) → ℕ → ℝ → ℝ → Prop :=
+fun {V} [DecidableEq V] [Fintype V] G F d L z =>
+  ∃ D U,
+    (∀ (i : Fin 1), Tuza.PaidHeads F d L (U true i)) ∧
+      (∀ (i : Fin 1) (b : Bool), 3 * ↑(Tuza.packingNumber G) ≤ (U true i fun x => b).bill) ∧
+        44 * D.bill + 72 * Tuza.meanBill (U true) + 44 * Tuza.meanBill (U false) +
+              128 * ↑(Tuza.Components.deficit (Tuza.triangles G)) +
+            z ≤
+          392 * ↑(Tuza.packingNumber G)
+Tuza.Manuscript.normalized.{u} {V : Type u} [DecidableEq V] [Fintype V] (G : SimpleGraph V)
+  {O B : Tuza.GroupFamily (Sym2 V)} (N : Tuza.NormalBlocks G O B) (hn : 0 < Tuza.packingNumber G) :
+  ∃ C X,
+    C.B = B ∧
+      C.marks = Finset.biUnion B (Tuza.blockSet G) \ Tuza.supplement G O ∧
+        Finset.card C.release = (Tuza.supplement G O).card ∧
+          C.DistinctInputs ∧ Tuza.DraftResults G (B ∪ O) 21 30 (Tuza.NormalBlocks.retained22 O B X)
+'Tuza.Manuscript.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.Manuscript.lemma23_1.{u} {V : Type u} [DecidableEq V] [Fintype V] (G : SimpleGraph V) :
+  ∃ F z, Tuza.IsOptimal (Tuza.triangles G) F ∧ 0 ≤ z ∧ Tuza.LocalBills23 G F 21 30 z
+'Tuza.Manuscript.lemma23_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.Signs.sign_test {m d : ℕ} {f : Tuza.Signs.Cube m → ℝ} (hf : ∀ (x : Tuza.Signs.Cube m), 0 ≤ f x)
+  (hl : Tuza.Signs.LocalSum d f) : √(f fun x => true) / (3 ^ d * √(2 ^ d)) ≤ Finset.univ.expect fun x => f x
+'Tuza.Signs.sign_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.Manuscript.theorem23_3.{u} {V : Type u} [DecidableEq V] [Fintype V] (G : SimpleGraph V) :
+  20 * ↑(Tuza.coveringNumber G) ≤
+    49 * ↑(Tuza.packingNumber G) - 16 * ↑(Tuza.Components.deficit (Tuza.triangles G)) -
+      9 * Tuza.eta 21 * √↑(Tuza.packingNumber G)
+'Tuza.Manuscript.theorem23_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.Manuscript.components.{u} {V : Type u} [DecidableEq V] [Fintype V] (G : SimpleGraph V) :
+  20 * Tuza.coveringNumber G + 16 * Tuza.Components.deficit (Tuza.triangles G) + Tuza.kappa G ≤
+    49 * Tuza.packingNumber G
+'Tuza.Manuscript.components' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.DirectGradient.gradient {m : ℕ} {F : Finset (Tuza.Gradient.Support m)} {D : ℕ} {R c : ℝ}
+  {a : Tuza.Gradient.Support m → ℝ} (hR : 1 ≤ R) (hs : ∀ K ∈ F, Finset.Nonempty K) (hd : ∀ K ∈ F, Finset.card K ≤ D)
+  (hr : ∀ (i : Fin m), ↑{K ∈ F | i ∈ K}.card ≤ R) (hg : ∀ (x : Tuza.Signs.Cube m), 0 ≤ Tuza.Gradient.eval c F a x) :
+  (Tuza.Gradient.eval c F a fun x => true) / (8 * R * 3 ^ (3 * D)) ≤
+    Finset.univ.expect fun x => Tuza.Gradient.eval c F a x
+'Tuza.DirectGradient.gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.DirectGradient.gradient_of_occurrences {m D : ℕ} {R : ℝ} {a : Tuza.Gradient.Support m → ℝ}
+  {g : Tuza.Signs.Cube m → ℝ} (hR : 1 ≤ R) (hd : ∀ (I : Tuza.Gradient.Support m), a I ≠ 0 → Finset.card I ≤ D)
+  (hr : ∀ (i : Fin m), ↑{I | i ∈ I ∧ a I ≠ 0}.card ≤ R)
+  (hpoly : ∀ (x : Tuza.Signs.Cube m), g x = ∑ I, a I * Tuza.Gradient.chi I x)
+  (hg : ∀ (x : Tuza.Signs.Cube m), 0 ≤ g x) :
+  (g fun x => true) / (8 * R * 3 ^ (3 * D)) ≤ Finset.univ.expect fun x => g x
+'Tuza.DirectGradient.gradient_of_occurrences' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.Manuscript.corollary23_5.{u} {V : Type u} [DecidableEq V] [Fintype V] (G : SimpleGraph V)
+  {O B : Tuza.GroupFamily (Sym2 V)} (N : Tuza.NormalBlocks G O B) (hn : 0 < Tuza.packingNumber G) :
+  20 * ↑(Tuza.coveringNumber G) ≤
+    49 * ↑(Tuza.packingNumber G) - 16 * ↑(Tuza.Components.deficit (Tuza.triangles G)) -
+      Tuza.spreadConstant 21 30 * ↑(Tuza.supportRadius G (B ∪ O))
+'Tuza.Manuscript.corollary23_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.Manuscript.maximum_degree.{u} {V : Type u} [DecidableEq V] [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] :
+  ↑(Tuza.coveringNumber G) ≤ (49 / 20 - Tuza.spreadConstant 21 30 / (80 * ↑G.maxDegree)) * ↑(Tuza.packingNumber G)
+'Tuza.Manuscript.maximum_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.draft23_constants (d : ℕ) (L : ℝ) :
+  0 < 9 * Tuza.eta d ∧
+    0 < Tuza.spreadConstant d L ∧
+      9 * Tuza.eta d = 9 / (3 ^ d * √(2 ^ (d + 1))) ∧
+        Tuza.spreadConstant d L = 9 / (32 * max 1 (L * ↑d * 2 ^ d) * 3 ^ (3 * d))
+'Tuza.draft23_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.Manuscript.constants : 0 < 9 * Tuza.eta 21 ∧ 0 < Tuza.spreadConstant 21 30
+'Tuza.Manuscript.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.draft23_display.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+  {O B : Tuza.GroupFamily (Sym2 V)} {d : ℕ} {L : ℝ} {C : Tuza.ColorPlan G (B ∪ O)} (X : C.RegularIndex)
+  (H : Tuza.DraftResults G (B ∪ O) d L (Tuza.NormalBlocks.retained22 O B X)) :
+  20 * ↑(Tuza.coveringNumber G) ≤
+    49 * ↑(Tuza.packingNumber G) - 16 * ↑(Tuza.Components.deficit (Tuza.triangles G)) -
+          11 / 2 * (↑(Finset.card C.release) + ↑(Tuza.inputless G O B).card - ↑(Tuza.supplement G (B ∪ O)).card) -
+        ↑X.sites.card / 32 -
+      max (9 * Tuza.eta d * √↑(Tuza.packingNumber G)) (Tuza.spreadConstant d L * ↑(Tuza.supportRadius G (B ∪ O)))
+'Tuza.draft23_display' depends on axioms: [propext, Classical.choice, Quot.sound]
