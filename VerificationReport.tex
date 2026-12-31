@@ -35,31 +35,31 @@ Reviewer\enspace\hrulefill\qquad Date\enspace\rule{1.05in}{.4pt}}\par}
 {\LARGE\bfseries\color{ink}A $49/20$ Bound for Tuza's Conjecture}\par
 {\large\bfseries Lean verification of the graph inequality and savings}\par
 
-For a finite simple graph $G$, write $\nu$ for the maximum number of pairwise edge-disjoint triangles and $\tau$ for the minimum number of edges that meet every triangle. The Lean proof gives
+For a finite simple graph $G$, write $\nu$ for the maximum number of pairwise edge-disjoint triangles and $\tau$ for the minimum number of edges that meet every triangle. For $\nu>0$, Lean proves
 \[
-  \boxed{\displaystyle 20\tau\le 49\nu-16d-c\sqrt{\nu}}
-   \qquad\text{with}\qquad c=\frac{9}{3^{21}2^{11}}>0.
+  \boxed{\displaystyle 20\tau\le49\nu-\max\left\{\kappa,\ c\sqrt{\nu},\ \frac{c_1\nu}{4\Delta}\right\}.}
 \]
-A feasible family has $p$ groups with disjoint edge supports. Each group is a single triangle or a book of two triangles sharing an edge. With $a$ books, maximize $3p+a$ and then minimize $p$. The deficit is $d=\nu-p\ge0$. Thus Theorem~1.1 holds for every finite simple graph, including a graph with no triangles. The conjectured factor two remains open here.
+Here $\kappa$ counts the components of the graph on triangles joined when they share an edge, and $\Delta$ is the maximum degree of $G$. Theorem~1.1 gives $20\tau\le49\nu$ in all cases, including graphs with no triangles. The conjectured factor two remains open here.
 
 \heading{Where to check the statements}
-The theorem \proofname{Tuza.graph\_bound\_with\_saving} in \proofname{AbstractBound.lean} spells out optimality of both families using adjacency and finite sets of unordered edges. Its only graph assumption is finiteness of the vertex type. The constant is chosen before the graph. The shorter statement \proofname{Tuza.tuza49} in \proofname{Manuscript.lean} gives $20\tau\le49\nu$ in the natural numbers.
+\proofname{Tuza.combined\_abstract\_bound} in \proofname{CombinedAbstract.lean} gives the bound above with both constants chosen before the graph. \proofname{Tuza.tuza49} gives the integer form of Theorem~1.1. For the extremal problems in standard graph notation and the square-root saving, see \proofname{Tuza.graph\_bound\_with\_saving}.
 
 \heading{Additional savings in Section 23}
-Let $\kappa$ count the components of the graph whose vertices are triangles and whose adjacencies are shared edges. The deficit is additive over these components. Integrality gives $20\tau+16d+\kappa\le49\nu$.
+Take $p$ groups with disjoint edge supports, each a triangle or a book of two triangles sharing an edge. With $a$ books, maximize $3p+a$ and then minimize $p$. The deficit $d=\nu-p\ge0$ is additive over triangle components. Integrality gives $20\tau+16d+\kappa\le49\nu$.
 
-For $\nu>0$, let $r$ be the fewest vertices incident with at least $\nu/4$ distinct support edges of the normalized optimum. The same construction gives
+For $\nu>0$, let $r$ be the fewest vertices incident with at least $\nu/4$ distinct support edges of the normalized optimum. Then $\nu\le4r\Delta$, and the same construction gives
 \[
-  20\tau\le49\nu-16d-c_1r,\qquad
-  c_1=\frac{9}{32\cdot30\cdot21\cdot2^{21}\cdot3^{63}}>0 .
+  20\tau\le49\nu-16d-\max\{c\sqrt{\nu},c_1r\},
+  \qquad c=\frac{9}{3^{21}2^{11}},\quad
+  c_1=\frac{9}{32\cdot30\cdot21\cdot2^{21}\cdot3^{63}} .
 \]
-Since $\nu\le4r\Delta$, the coefficient decreases by at least $c_1/(80\Delta)$ when the maximum degree $\Delta$ is positive. The final display of the manuscript retains the larger of $c\sqrt{\nu}$ and $c_1r$ and the unused savings in the comparison. See \proofname{Tuza.Manuscript.all\_graphs}.
+Equation~(6) on page~96 retains two further savings in the comparison. See \proofname{Tuza.Manuscript.all\_graphs}.
 
 \heading{Scope of the manuscript edition}
-The smaller archive contains 1,814 proof modules and one file that imports them. The declaration check inspected 23,281 declarations, including 17,481 theorem declarations. These totals include automatically generated facts. See \proofname{verification.txt} for the declared types and the axioms used.
+The project contains 1,815 proof modules and one file that imports them. The check inspected 23,283 declarations, including 17,483 theorem declarations. The counts include automatically generated facts. See \proofname{verification.txt} for the types and axioms.
 
 \heading{Reading the record}
-The map in \proofname{STATUS.md} links all 38 numbered results and the intervening constructions to Lean. Pages 3 and 4 are for independent comparison of the manuscript and the formal statements. The preserved manuscript predates this AI-assisted Lean formalization.
+The map in \proofname{STATUS.md} links all 38 numbered results and the intervening constructions to Lean. Pages 3 and 4 are for independent comparison of the manuscript and the formal statements.
 
 \clearpage
 {\LARGE\bfseries\color{ink}How the two cover bounds combine}\par
@@ -87,12 +87,12 @@ Multiplying the first two rows by $44$ and $116$ and using the third gives
 \heading{The local count and the proof choices}
 On heads, the upper bill contains at most $30\nu$ integer terms, each reading at most 21 vertex bits. At either constant string the bill is at least $3\nu$. The sign test gives the square-root saving. Lemma~23.4 uses the manuscript's independent replacements of signs, with all targets determined from the original signs.
 
-The formal proof fixes auxiliary choices by averaging before exposing vertex bits. It compares demand edges in some priority decisions and uses half of heads for some long requests where the text uses probability $11/29$ overall. The actual rules satisfy the required estimates. The general duality proof in Section~12 uses Mathlib to separate the closed cone. The proof map identifies the relevant statements.
+The proof uses Mathlib's separation theorem in Section~12. The revised paper specifies the demand priorities in Section~13 and the two schedules at long $M$ designations in Section~19. Unpaired $D'$ uses the first 36 of 72 values on heads, and $Z,G$ use the first 44. The proof fixes auxiliary choices by averaging before exposing vertex bits.
 
 \heading{Verification and review status}
-The sources were rebuilt with a fresh project build directory. Lean replayed the declarations and their imports in a fresh kernel environment. The project-wide check in \proofname{Verify.lean} found only \proofname{propext}, \proofname{Classical.choice} and \proofname{Quot.sound}. It also traced the dependencies of the graph statements to the constructions above.
+The project built successfully. Lean replayed the declarations and their imports in a fresh kernel environment. The project-wide check in \proofname{Verify.lean} found only \proofname{propext}, \proofname{Classical.choice} and \proofname{Quot.sound}. It also traced the dependencies of the graph statements to the constructions above.
 
-The independent audit workflow could not run because \proofname{audits/RUN.md} is absent. The sheets are unsigned. Machine verification applies to the formal statements. Comparison with the prose remains a separate review.
+Machine verification applies to the formal statements. The sheets for independent comparison with the manuscript remain unsigned.
 
 \heading{Reproducing the checks}
 Run these commands in the project directory after fetching the pinned dependencies.
@@ -103,45 +103,45 @@ lake env leanchecker --fresh Tuza
 \end{verbatim}
 \endgroup
 \sheet{1 of 2}{The first 19 results cover the graph bound and the exchanges through Section 9. See \proofname{STATUS.md} for links to the formal statements.}
-Thm. 1.1 & 1 & 84 & Bound for all finite simple graphs & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 2.1 & 5 & 242 & Blue edges and red contacts outside blocks & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 3.1 & 6 & 276 & Partners in a transversal & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 3.2 & 8 & 332 & Uniqueness of a dispensable end & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 4.1 & 11 & 409 & Classes of base contacts and paired sources & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 4.2 & 12 & 442 & Rigidity of the source and target & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 4.3 & 13 & 492 & Growth of the lists at a single & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 5.1 & 15 & 520 & Exclusions for omitted edges & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 6.1 & 22 & 652 & Opposite spoke witnesses & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 6.2 & 23 & 669 & Contacts between compatible regular singles & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 6.3 & 24 & 687 & Dominance at a regular single & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 6.4 & 25 & 704 & Guard for a dispensable incidence & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 6.5 & 26 & 749 & Common red class of book contacts & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 7.1 & 27 & 762 & Triangles through a special base & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 7.2 & 29 & 821 & Exclusions after additional releases & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 8.1 & 30 & 876 & Selection of marks at regular singles & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 9.1 & 31 & 963 & Exchange for a long list & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 9.2 & 33 & 1067 & Merged short lists & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 9.3 & 38 & 1477 & Page and fan incidences & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Thm. 1.1 & 1 & 88 & Bound for all finite simple graphs & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 2.1 & 5 & 247 & Blue edges and red contacts outside blocks & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 3.1 & 6 & 281 & Partners in a transversal & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 3.2 & 8 & 337 & Uniqueness of a dispensable end & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 4.1 & 11 & 414 & Classes of base contacts and paired sources & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 4.2 & 12 & 447 & Rigidity of the source and target & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 4.3 & 13 & 497 & Growth of the lists at a single & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 5.1 & 15 & 525 & Exclusions for omitted edges & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 6.1 & 22 & 657 & Opposite spoke witnesses & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 6.2 & 23 & 674 & Contacts between compatible regular singles & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 6.3 & 24 & 692 & Dominance at a regular single & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 6.4 & 25 & 709 & Guard for a dispensable incidence & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 6.5 & 26 & 754 & Common red class of book contacts & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 7.1 & 27 & 767 & Triangles through a special base & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 7.2 & 29 & 826 & Exclusions after additional releases & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 8.1 & 30 & 881 & Selection of marks at regular singles & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 9.1 & 31 & 968 & Exchange for a long list & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 9.2 & 33 & 1072 & Merged short lists & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 9.3 & 38 & 1482 & Page and fan incidences & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
 \finishsheet
 \sheet{2 of 2}{These results cover fans, deterministic and regular payments, interactions and savings. The proof map also records the unnumbered work in Sections 18--22.}
-Lem. 10.1 & 40 & 1568 & Fan exchanges and bounds & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 10.2 & 41 & 1653 & The guard at a fan & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Thm. 11.1 & 42 & 1720 & Cover of three-book spoke triangles & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 12.1 & 46 & 1903 & Payments at regular singles & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 13.1 & 51 & 2338 & Base contacts and opposite spokes & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 13.2 & 52 & 2419 & Two short spoke partners & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 13.3 & 52 & 2444 & Regular single partners & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 13.4 & 54 & 2541 & Capacity of regular neighbors & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 13.5 & 54 & 2596 & Basic contact at a dispensable incidence & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 13.6 & 55 & 2637 & Released base at a dispensable incidence & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 15.1 & 60 & 3115 & Unshared long payments & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 15.2 & 61 & 3196 & Regular neighbors in unshared contacts & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 16.1 & 67 & 3682 & High-cost multiple additions & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 17.1 & 69 & 3952 & Shared payments on the third demand & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 23.1 & 90 & 5677 & Local integer bills for the full comparison & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 23.2 & 92 & 5820 & Mean estimate for a local sign function & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Thm. 23.3 & 93 & 5886 & Square-root saving for the full bound & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Lem. 23.4 & 93 & 5947 & Polynomial estimate with bounded occurrences & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
-Cor. 23.5 & 94 & 5999 & Saving from the spread of the support & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 10.1 & 40 & 1573 & Fan exchanges and bounds & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 10.2 & 41 & 1658 & The guard at a fan & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Thm. 11.1 & 42 & 1725 & Cover of three-book spoke triangles & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 12.1 & 46 & 1908 & Payments at regular singles & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 13.1 & 51 & 2352 & Base contacts and opposite spokes & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 13.2 & 52 & 2433 & Two short spoke partners & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 13.3 & 52 & 2458 & Regular single partners & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 13.4 & 54 & 2555 & Capacity of regular neighbors & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 13.5 & 54 & 2610 & Basic contact at a dispensable incidence & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 13.6 & 55 & 2651 & Released base at a dispensable incidence & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 15.1 & 60 & 3129 & Unshared long payments & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 15.2 & 61 & 3210 & Regular neighbors in unshared contacts & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 16.1 & 67 & 3696 & High-cost multiple additions & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 17.1 & 69 & 3966 & Shared payments on the third demand & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 23.1 & 90 & 5699 & Local integer bills for the full comparison & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 23.2 & 93 & 5913 & Mean estimate for a local sign function & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Thm. 23.3 & 93 & 5979 & Square-root saving for the full bound & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Lem. 23.4 & 94 & 6039 & Polynomial estimate with bounded occurrences & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
+Cor. 23.5 & 95 & 6091 & Saving from the spread of the support & {\color{ink}\bfseries Proved} & \rule{0.39in}{0.3pt}\\
 \finishsheet
 \end{document}

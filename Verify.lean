@@ -36,7 +36,7 @@ run_cmd do
   for m in env.header.modules, data in env.header.moduleData do
     unless (`Tuza).isPrefixOf m.module do continue
     for c in data.constants do project := project.insert c.name
-  let mut queue : List Name := [`Tuza.graph_bound_with_saving, `Tuza.triangle_packing_covering, `Tuza.Manuscript.all_graphs]
+  let mut queue : List Name := [`Tuza.combined_abstract_bound, `Tuza.graph_bound_with_saving, `Tuza.triangle_packing_covering, `Tuza.Manuscript.all_graphs]
   let mut seen : NameSet := {}
   while let n :: rest := queue do
     queue := rest
@@ -60,6 +60,8 @@ run_cmd do
 -- Graph statements and parameters
 #check Tuza.triangle_packing_covering
 #print axioms Tuza.triangle_packing_covering
+#check Tuza.combined_abstract_bound
+#print axioms Tuza.combined_abstract_bound
 #check Tuza.abstract_bound
 #print axioms Tuza.abstract_bound
 #check Tuza.graph_bound_with_saving

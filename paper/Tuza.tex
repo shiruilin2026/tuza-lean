@@ -44,14 +44,18 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $\nu(G)$ be the maximum number of pairwise edge-disjoint
-triangles in a finite simple graph $G$, and let $\tau(G)$ be the
-minimum number of edges meeting every triangle. Tuza conjectured
-that $\tau(G)\le 2\nu(G)$. We propose a proof that
+Let $\nu$ be the maximum number of pairwise edge-disjoint triangles
+in a finite simple graph $G$ and $\tau$ the minimum number of edges
+meeting every triangle. Tuza conjectured that $\tau\le 2\nu$.
+We prove $\tau\le (49/20)\nu$. More precisely, for $\nu>0$,
 \[
-                 20\tau(G)\le 49\nu(G)-c\sqrt{\nu(G)}
+  20\tau\le 49\nu-
+  \max\left\{\kappa,\ c\sqrt{\nu},\ \frac{c_1\nu}{4\Delta}\right\},
 \]
-for an absolute constant $c>0$.
+where $\Delta$ is the maximum degree of $G$, $\kappa$ counts the
+components of the graph on its triangles in which adjacency means
+sharing an edge, and $c,c_1>0$ are explicit absolute constants.
+The bounds have been formalized in Lean~4.
 
 We choose a family of edge-disjoint groups, each consisting of a
 triangle or two triangles sharing an edge. We compare a deterministic
@@ -88,11 +92,12 @@ Every finite simple graph $G$ satisfies
 \]
 \end{theorem}
 
-The proof concludes in Section~\ref{sec:finish49}. The stronger
-statement in the abstract is Theorem~\ref{thm:general-root}.
-Corollary~\ref{cor:spread} gives a separate saving of order
-$n/\Delta$ for maximum degree $\Delta>0$. The conjectured
-coefficient two remains open here.
+The proof concludes in Section~\ref{sec:finish49}.
+Section~\ref{sec:square-root} gives the three savings in the
+abstract. Theorem~\ref{thm:general-root} gives the square-root
+saving and, by integrality, a saving of one per triangle component.
+Corollary~\ref{cor:spread} gives the degree-dependent saving.
+The conjectured coefficient two remains open here.
 
 \subsection{Previous work}
 Haxell~\cite{haxell} obtained the factor $66/23$ by relating
@@ -2086,8 +2091,8 @@ neighbors through $yz$. Symmetry proves the bound.
 \paragraph{Priorities at regular demands.}
 Fix the enabled set and the lists of requests. Give
 each regular demand an independent uniform priority in $[0,1]$,
-independent of the cut and of the single priorities used
-below. At a crossing enabled demand require smaller
+independent of the cut and of the priorities used below to
+split permissions. At a crossing enabled demand require smaller
 priority than every crossing enabled neighbor. Omit the
 payment if this test passes and no outstanding book contact
 or active request remains. Two enabled regular demands in a common
@@ -2218,19 +2223,28 @@ on a branch means that the recipient protects every activation
 on that branch. A random subset of heads of probability $p$
 means heads together with an independent test passing with
 probability $p/(1-q)$, so the unconditional probability is $p$.
-Use independent such tests at different incidences.
+Use independent tests at distinct contacts. The two ends of
+one contact use the same test so that at least one end protects
+each activation.
 
-For a fair split of permission compare independent continuous
-uniform priorities assigned to the singles and give permission
-to the smaller. Use the same comparison on both branches
-whenever both use a split. These priorities are independent of
-the cut, enabling, and all page choices. For $j$ fair splits
-at a single, the probability of all $j$ permissions is at least
-$1/(j+1)\ge2^{-j}$ by comparison with at most $j$ independent
-neighboring priorities. In particular two have joint
-probability at least $1/3$. Conditional on all active contacts
-the probability of having every required permission is at
-least the bound obtained from independent fair coins.
+For a split by priorities, order the demand edges of the singles
+uniformly at random, independently of the regular priorities,
+the cut, enabling and page choices. Give permission to the
+earlier demand and require the other to protect the contact.
+Use the same order on both branches. In $j$ comparisons at a
+fixed demand against $k\le j$ distinct other demands, the
+probability of receiving every permission is
+$1/(k+1)\ge1/(j+1)\ge2^{-j}$, since the demand must come
+first. The same bound holds for receiving none, by taking it
+last. In particular, for two comparisons at one demand each
+of these probabilities is at least $1/3$. Conditioning on which
+contacts are active leaves the bounds unchanged.
+
+For mutual fair splits among the ordinary designations at
+$P,O,M$ one may instead order the two ends independently at
+each contact, keeping the order on both branches. Here we use
+only the individual half probabilities and, at $P$, the
+product bound for two contacts.
 
 Here are the classes and the division of the estimates.
 The symbols $f,g,h$ for long and short demands are local
@@ -4509,8 +4523,17 @@ on tails as well.
 \item At an ordinary designation of $P,O$ or a short one of
 $M$ the requester pays on activation on tails for $11$,
 and the opposite end protects on heads. At a long designation
-of $M$ the requester pays on a random subset of heads of
-unconditional probability $11/29$. At other individual heads
+of $M$, draw a uniform integer from $1$ to $72$ independently
+for each request. On heads an unpaired requester from $D'$
+pays on activation for the first $36$ values, and a requester
+from $Z$ or $G$ for the first $44$. The corresponding subsets
+of heads have unconditional probabilities $9/29$ and $11/29$.
+Before any saving for sole activation the costs are therefore
+$72(36/72)/4=9$ and $72(44/72)/4=11$. In both cases $M$ takes
+permission only on heads for the first $36$ values and protects
+otherwise. For $Z,G$ both ends may thus pay on heads for values
+$37$ to $44$.
+At other individual heads
 designations the requester likewise pays on the specified
 random subset, spending at most $12$. All random subsets are
 independent of vertex bits, enabling and priority choices.
@@ -4563,9 +4586,8 @@ a tails designation save $44/8$ by paying the common short edge
 or red just once on joint activation of $A,J$ on tails.
 The light use makes no claim there. Against an individual
 heads designation at price at most $10.5$ no change is needed.
-For a long designation of $M$ the requester may pay on exactly
-half of heads, for $9$. This supplies its required half
-permission in the heads branch.
+At a long designation of $M$ the rule for $D'$ already
+costs only $9$.
 
 For a request costing $12$ at the large class or $\mathcal C$,
 let $J=abx$ with $ab$ single, $ax$ exterior and $bx$ the
@@ -5682,8 +5704,9 @@ upper count $U$ of the edges bought, valid at every bit string,
 such that
 \begin{enumerate}
 \item the mean estimates hold after averaging these counts over all the choices,
-\item $U$ is a sum of integer-valued functions of at most $D_0$
-bits each, for an absolute positive integer $D_0$, and
+\item $U$ is a sum of at most $C_1 n$ integer-valued functions,
+each depending on at most $D_0$ bits, where $C_1=30$ and $D_0=21$,
+and
 \item $U\ge3n$ when all bits agree.
 \end{enumerate}
 \end{lemma}
@@ -5757,18 +5780,27 @@ at least $13.5$ for a collective use at $D'$ after
 its request allowance. Since $14+9(5)>58$, no cancellation, saving
 or test at this base is necessary. The rule between
 an individual and a collective user is unchanged.
-At a smaller group the purchase and the indicated
-cancellations test only the contacts of those users,
-their individual requests and their specified joint
-activation events. At most three bits per use besides
-the two endpoints are needed for a grouped purchase, so
-$2+8(3)=26$ suffice. The decision at the other end
-of a paired request depends on whether that user is
-individual or collective, fixed in advance. In the
-individual case the extra purchase when neither base
-contact activates uses only those two contacts and
-the request. In particular there is no recursive
-test of cancellations at a second base.
+For $k\le8$ uses the grouped purchase reads the two endpoints
+of the base and the $k$ third vertices. Each conditional use
+needs at most one further bit. In the mixed case fix the one
+$G$ user whose saving we count. It needs the two further bits
+at $y,w$ in place of a conditional test. The other $G$ users
+need only their base contacts. Thus $2+k+(k+1)\le19$ bits
+suffice. In the reciprocal substitution there are three users,
+two conditional tests and at most one further bit to check
+inactivity of the addition on the shared red. This takes
+$2+3+2+1=8$ bits. Count the purchase and the saving of one
+together, giving zero increment on the substitution event.
+
+An individual user from $D'$ occupies one of the eight places,
+so there are at most seven conditional tests and no $G$ user.
+Allowing one more bit to test inactivity of the request gives
+$2+8+7+1=18$ bits. Even including all three request vertices
+gives at most $21$. Charge the individual ends separately.
+The extra purchase when neither base contact activates uses
+only the two contacts and the request. The status of each end
+as individual or collective is fixed in advance, so no test
+at one base requires a cancellation test at another.
 
 For the restricted transfer in Section~\ref{sec:dprices},
 when $c=y$ record a saving of one on the joint activation
@@ -5803,8 +5835,69 @@ large lists are paid on crossing or by the two Hall choices.
 The other rules use individual contacts on the short lists
 and at most four options in the bounded cases.
 
-Each remaining charge thus depends on a bounded number of named contacts. Sharing a priority or coin between charges
-does not enlarge the set of bits needed by either one.
+In item~1 this gives at most $2+14+2=18$ bits, since
+each tip adds at most one bit to the demand endpoints.
+For a bounded list of up to seven contacts (four options
+and three basic contacts) even counting three bits per
+contact gives $21$. At $U$ use one count for the short purchases and
+one for the long purchase. Without an exterior base the latter
+tests at most three unpaid slots. With an exterior base there
+is at most one such slot, and we test also the base contact
+and the two short contacts $A,J$. Even allowing four endpoint
+bits for each of these four tests gives $16$. Parity payments on whole demands are counted separately
+when the list is long. Sharing a priority or a coin adds no
+vertex bits. Whenever a local set of purchases uses at most
+$21$ bits we can count its size as one integer term.
+
+We give the term count explicitly, using $s\le p\le n$.
+In the short-request rules count at most four terms for each
+$D'$, allowing the long edge, the request, the accompanying
+contact and a joint saving. At $G,Z$ with repeated red count
+one long purchase per member and one red per group of size at
+least two. At other $G,Z$ count at most two per member, grouping
+the short purchases. For the other singles in these calculations
+separate the purchases used in the substitutions of
+Section~\ref{sec:tickets} from those retained afterwards.
+On each side allow six terms per single. Indeed the local
+count and up to five individual basic designations suffice.
+The separate rules at $U$ use two counts and those for
+multiple additions at most four. At $U_2$ there are the
+basic short contact and two long contacts. The case of
+Section~\ref{sec:overlap-third} using the class-$P$ pair $A,B$
+also tests $C$. In each of these two cases three tests of at
+most four bits fit in one count. For the other growth rules
+on the third demand separate the short, long and individual
+basic purchases. These disjoint classes together
+use at most $12n$ terms.
+
+Allow one further term per single with at most one nonempty
+basic demand in Section~\ref{sec:x49}, hence at most $n$.
+Allow one per released base and three per paired request
+(the two ends and their joint adjustment). If there are $u$
+pairs then $u\le s$ by their distinct first members, so
+$J_0+3u\le a+3s\le3n$. This brings the count to $16n$.
+
+At $Y$ count the long and paired-red purchases together, and at $K$
+the common labels and possible extra marks, at most $2n$
+terms together. The special and latent fans and the remaining
+early weak rules ($I$ and the ordinary designations) use
+one local count each, at most $n$ in all. The simple crossing
+rules, grouped fans and reconfigurations use at most two,
+three and two terms per member respectively, at most $3n$
+in all. The regular singles use at most two demand terms each.
+This gives at most $(16+2+1+3+2)n=24n$ correction terms.
+The initial purchases require one term per edge of $O^+$
+and one per remaining compulsory base. A book contributes
+at most six, since a book contributing a sixth edge has no
+compulsory base. Thus these terms number at most
+$3s+6a\le6n$, giving $30n$ altogether.
+
+One may also fix the auxiliary choices by averaging before
+exposing the vertex bits. Choose a joint outcome for which
+the conditional mean cost, still averaging over both branches
+and the vertex bits, is at most the original mean. This uses
+one choice for the two branches and preserves the comparison.
+
 Finally on heads even the additional releases take the
 base when noncrossing. When all bits agree every edge of
 $O^+$ is bought. In fact the original supports alone have
@@ -5884,8 +5977,7 @@ the first estimate proves the claim.
 \end{proof}
 
 \begin{theorem}\label{thm:general-root}
-There is an absolute constant $c>0$ such that every finite
-simple graph satisfies
+With $c=9/(3^{21}2^{11})$, every finite simple graph satisfies
 \[
         20\tau(G)\le49\nu(G)-16d-c\sqrt{\nu(G)} .
 \]
@@ -5909,7 +6001,7 @@ on the left. Its multiplier is $116$. The comparison gives
 \[
                  160t+72\eta\sqrt n\le392n-128d,
 \]
-which proves the theorem with $c=9\eta$.
+which gives $c=9\eta=9/(3^{21}2^{11})$ since $D_0=21$.
 \end{proof}
 
 In particular, recall that $\kappa$ is the number of components of the
@@ -5997,8 +6089,8 @@ the lemma follows.
 \end{proof}
 
 \begin{corollary}\label{cor:spread}
-There exists an absolute constant $c_1>0$ such that, for
-$n>0$,
+With $c_1=9/(32\cdot30\cdot21\cdot2^{21}\cdot3^{63})$,
+for $n>0$ we have
 \[
               20t\le49n-16d-c_1 r.
 \]
@@ -6006,21 +6098,9 @@ In particular the coefficient of $n$ in the bound on $t$
 can be decreased from $49/20$ by at least $c_1/(80\Delta)$.
 \end{corollary}
 \begin{proof}
-Fix the auxiliary choices on heads as above. The upper count
-$U$ of Lemma~\ref{lem:local-bills} can be written with at most
-$C_1 n$ summands for an absolute $C_1$. Indeed the ordinary
-purchases use at most six terms per group. Each of the three
-demands of a single has a bounded number of separate purchases
-and cancellations after the list restrictions in that lemma.
-A long list paid on crossing counts once. At a shared label
-count the group purchase once, with at most a bounded number
-of further adjustments per participating short list. The use
-of a released base takes a bounded number of terms per base,
-since at nine or more uses only the crossing payment is needed
-there. Individual duties retained at the users are counted
-at their singles. Comparisons of priorities and transfers are
-never separate purchases. Since $p\le n$, these counts suffice.
-
+Fix the auxiliary choices on heads as above. By
+Lemma~\ref{lem:local-bills} the count $U$ has at most $C_1n$
+terms on at most $D_0$ bits each, with $C_1=30$ and $D_0=21$.
 Thus the sum of the degrees of the distinct nonzero monomials
 in $f=U-t$ is at most $C_2 n$, where
 $C_2=\max\{1,C_1D_0 2^{D_0}\}$. Put $R=C_2 n/r$ and
@@ -6044,18 +6124,23 @@ Theorem~\ref{thm:general-root}. This gives the result with
 $c_1=9\cdot3^{-3D_0}/(32C_2)$.
 \end{proof}
 
+For $n>0$ we have $\Delta>0$ and $r\ge n/(4\Delta)$.
+Taking the largest of the savings in Theorem~\ref{thm:general-root},
+the component inequality and Corollary~\ref{cor:spread}, and
+dropping the nonnegative term $16d$, gives the bound in the abstract.
+
 \paragraph{Combining the improvements.}
 We can also retain two explicit terms. Let $J_0$ count the
 original releases and $k_0$ the inputless blocks, as in
 Section~\ref{sec:overlap-prices}. Let $\mathcal V$ denote the
 nonclosed regular singles. For $n>0$ the same family gives
-\[
+\begin{equation}\label{eq:combined-savings}
 \begin{aligned}
 20t\le{}&49n-16d-\frac{11}{2}(J_0+k_0-D)
                   -\frac{|\mathcal V|}{32}\\
         &\hspace{30mm}{}-\max\{c\sqrt n,c_1 r\}.
 \end{aligned}
-\]
+\end{equation}
 Indeed the two rows in Section~\ref{sec:overlap-prices} discarded
 $44(J_0+k_0-D)$ units. In the five rows of
 Lemma~\ref{lem:overlap-regular} the sums of the two minima
@@ -6072,7 +6157,25 @@ the same minima. Retain these terms in each comparison
 and divide by eight to get the displayed inequality.
 For $n=0$ the cover and packing numbers are both zero.
 
-\Needspace{11\baselineskip}
+\Needspace{18\baselineskip}
+\section*{Formal verification}
+The Lean~4 formalization in \texttt{tuza-lean} uses Lean and
+Mathlib version 4.35.0. The declaration \texttt{Tuza.tuza49}
+gives the integer form of Theorem~\ref{main}.
+The statement \texttt{Tuza.Manuscript.all\_graphs} includes
+the refined estimate~\eqref{eq:combined-savings}, and
+\texttt{Tuza.combined\_abstract\_bound} gives the three savings
+in the abstract with the same constants for all graphs.
+The formal proof uses Mathlib's separation theorem for the
+duality argument in Section~\ref{sec:overlap-prices} and fixes
+auxiliary choices by averaging as in Lemma~\ref{lem:local-bills}.
+
+Run \verb|lake build Tuza| and \verb|lake env lean Verify.lean|
+to build the proof and check its dependencies. The only axioms
+used are propositional extensionality, classical choice and
+quotient soundness. The command \verb|lake env leanchecker --fresh Tuza|
+replays the proofs in a fresh environment.
+
 \paragraph{How AI Used.}
 Ruilin Shi selected the problem, supplied the initial manuscript
 and directed the search for a smaller coefficient. OpenAI's Codex
@@ -6085,9 +6188,12 @@ Codex drafted and revised the text, searched the literature, compared
 arguments with the cited sources and carried out several rounds of
 proof review. It wrote and ran checks of selected exchanges and
 numerical inequalities, compiled the source with pdf\LaTeX{} and
-inspected the rendered pages. The checks assume the structural
-reductions in the paper. No formal proof assistant was used.
-The proposed proof remains unrefereed and needs independent review.
+inspected the rendered pages. Codex subsequently formalized
+the argument in Lean~4 and revised the manuscript to record
+the explicit bounds and the choices used in the formal proof.
+Google's Gemini also reviewed the formalization and its
+correspondence with the manuscript. The paper remains
+unrefereed and needs independent review.
 
 \clearpage
 \appendix

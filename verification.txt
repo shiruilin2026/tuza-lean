@@ -1,6 +1,6 @@
-Inspected 1815 modules and 23281 declarations including 17481 theorem declarations (including generated declarations).
+Inspected 1816 modules and 23283 declarations including 17483 theorem declarations (including generated declarations).
 Axioms used: [Quot.sound, Classical.choice, propext]
-Checked proof references from the graph statements across 11872 project declarations.
+Checked proof references from the graph statements across 11874 project declarations.
 Tuza.triangle_packing_covering.{u_1} {V : Type u_1} [Finite V] (G : SimpleGraph V) :
   ∃ P C,
     (∀ T ∈ P, ∃ x y z, G.Adj x y ∧ G.Adj y z ∧ G.Adj z x ∧ T = {s(x, y), s(y, z), s(z, x)}) ∧
@@ -9,6 +9,20 @@ Tuza.triangle_packing_covering.{u_1} {V : Type u_1} [Finite V] (G : SimpleGraph 
           (∀ (x y z : V), G.Adj x y → G.Adj y z → G.Adj z x → s(x, y) ∈ C ∨ s(y, z) ∈ C ∨ s(z, x) ∈ C) ∧
             20 * C.card ≤ 49 * P.card
 'Tuza.triangle_packing_covering' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tuza.combined_abstract_bound.{u} :
+  ∃ c c₁,
+    0 < c ∧
+      0 < c₁ ∧
+        c = 9 * Tuza.eta 21 ∧
+          c₁ = Tuza.spreadConstant 21 30 ∧
+            ∀ (V : Type u) [inst : DecidableEq V] [inst_1 : Fintype V] (G : SimpleGraph V)
+              [inst_2 : DecidableRel G.Adj],
+              0 < Tuza.packingNumber G →
+                20 * ↑(Tuza.coveringNumber G) ≤
+                  49 * ↑(Tuza.packingNumber G) -
+                    max (↑(Tuza.kappa G))
+                      (max (c * √↑(Tuza.packingNumber G)) (c₁ * ↑(Tuza.packingNumber G) / (4 * ↑G.maxDegree)))
+'Tuza.combined_abstract_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 Tuza.abstract_bound.{u} :
   ∃ c,
     0 < c ∧

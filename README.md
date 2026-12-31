@@ -1,24 +1,24 @@
 # A 49/20 Bound for Tuza's Conjecture
 
-Lean 4 formalization of [Ruilin Shi's 98-page manuscript](paper/Tuza.pdf). For every finite simple graph $G$, let $\nu(G)$ be the largest number of pairwise edge-disjoint triangles and $\tau(G)$ the smallest number of edges meeting every triangle. The project proves
+Lean 4 formalization of [Ruilin Shi's manuscript](paper/Tuza.pdf). In a finite simple graph, let $\nu$ be the maximum size of a packing of edge-disjoint triangles and $\tau$ the fewest edges meeting every triangle. Theorem 1.1 gives $\tau\le(49/20)\nu$. For $\nu>0$ the [revised abstract](paper/Tuza.tex#L46) gives the sharper bound
 
 $$
-20\tau(G)\le 49\nu(G)-16d-c\sqrt{\nu(G)}
+20\tau \le 49\nu-\max\left\{\kappa,\ c\sqrt{\nu},\ \frac{c_1\nu}{4\Delta}\right\}.
 $$
 
-for an absolute constant $c>0$. Here $d=\nu(G)-p$ and $p$ is the fewest groups in a feasible family of maximum score. In particular $\tau(G)\le (49/20)\nu(G)$. The conjectured factor two remains open in this work.
+Here $\Delta$ is the maximum degree and $\kappa$ counts components in the graph on triangles joined when they share an edge. The constants below are positive and independent of the graph. Section 23 also retains the deficit $d=\nu-p$, where $p$ is the minimum number of groups among feasible families of maximum score. The conjectured factor two remains open here.
 
 ## Where to start
 
 | Question | Declaration |
 |---|---|
 | What is proved using only standard graph and set notation? | [triangle_packing_covering](Tuza/GraphTheorem.lean#L13) provides a packing and a cover. [graph_bound_with_saving](Tuza/AbstractBound.lean#L25) spells out their optimality and the uniform square-root saving. Both allow any finite vertex type. |
-| Where is the result in the abstract? | [abstract_bound](Tuza/AbstractBound.lean#L13) quantifies the positive constant before the graph. |
+| Where is the result in the abstract? | [combined_abstract_bound](Tuza/CombinedAbstract.lean#L14) combines all three savings for the same graph, with both constants chosen before the graph. |
 | Where is Theorem 1.1? | [theorem1_1](Tuza/Manuscript.lean#L64) gives the real inequality. [tuza49](Tuza/Manuscript.lean#L135) is its integer form. |
 | Where is the payment rule constructed? | [Registry.build](Tuza/Direct22Final.lean#L59) handles every normalized family of positive packing number. [Rows](Tuza/DirectComparison.lean#L20) records both bounds and the overlap target. |
 | How do the savings fit together? | [all_graphs](Tuza/Manuscript.lean#L101) gives the constants and the component, square-root, support and maximum-degree conclusions. [normalized](Tuza/Manuscript.lean#L25) applies to any normalized optimum. |
 
-The [proof map](STATUS.md) locates all 38 numbered statements and explains the arguments between them. The [verification record](VerificationReport.pdf) includes a review sheet keyed to the original source lines.
+The [proof map](STATUS.md) locates all 38 numbered statements and explains the arguments between them. The [verification record](VerificationReport.pdf) includes a review sheet keyed to the revised source lines.
 
 ## From the two covers to the inequality
 
@@ -30,7 +30,7 @@ The [proof map](STATUS.md) locates all 38 numbered statements and explains the a
 
 ## Reproduce the checks
 
-The project pins Lean and Mathlib v4.35.0 in [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json). From the unpacked project directory, run
+The project pins Lean and Mathlib v4.35.0 in [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json). From the project directory, run
 
 ```sh
 lake exe cache get
@@ -46,8 +46,6 @@ For an additional kernel replay of the project and its imports, use `LEAN_NUM_TH
 
 ## Scope and provenance
 
-This manuscript edition contains the Lean modules required by the paper and the proof map. The full research project adds earlier alternatives and conditional reductions. The two editions share identical proof sources and the same manuscript.
+This repository includes the proof modules, the [revised manuscript](paper/Tuza.tex), the [proof map](STATUS.md) and the [verification report](VerificationReport.pdf). The initial commit preserves the earlier manuscript and its Lean project. The revision adds a direct Lean statement of the combined bound in the abstract.
 
-The [original manuscript](paper/Tuza.tex) is preserved byte for byte. Its “How AI Used” paragraph describes the work at the time of writing. The Lean formalization came later. Codex wrote and checked the Lean sources at the author's request. The proof map describes the differences in the choice of priorities, the payment on certain long requests, and the order of averaging. The Lean statements are independently readable.
-
-The machine checks establish the Lean conclusions under their displayed hypotheses. The project lacks `audits/RUN.md`, so the separate independent audit workflow could not run. The review sheets remain unsigned. The correspondence to the prose and any future changes to the paper still require human review.
+Codex wrote and checked the Lean sources at the author's request. The manuscript's “How AI Used” paragraph describes the development and review. The machine checks apply to the displayed Lean statements. Independent review of their correspondence with the paper is pending.

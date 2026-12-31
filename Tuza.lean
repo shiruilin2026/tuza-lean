@@ -1,4 +1,4 @@
-import Tuza.AbstractBound
+import Tuza.CombinedAbstract
 import Tuza.Inactive
 import Tuza.Sharpness
 import Tuza.SpecialOmissions
