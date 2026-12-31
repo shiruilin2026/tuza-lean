@@ -1,9 +1,9 @@
 # A 49/20 Bound for Tuza's Conjecture
 
-Lean 4 formalization of [Ruilin Shi's manuscript](paper/Tuza.pdf). In a finite simple graph, let $\nu$ be the maximum size of a packing of edge-disjoint triangles and $\tau$ the fewest edges meeting every triangle. Theorem 1.1 gives $\tau\le(49/20)\nu$. For $\nu>0$ the [revised abstract](paper/Tuza.tex#L46) gives the sharper bound
+Lean 4 formalization of [Ruilin Shi's manuscript](paper/Tuza.pdf). In a finite simple graph, let $\nu$ be the maximum size of a packing of edge-disjoint triangles and $\tau$ the fewest edges meeting every triangle. Theorem 1.1 gives $\tau\le(49/20)\nu$. When $\nu$ is positive, the [revised abstract](paper/Tuza.tex#L46) gives the sharper bound
 
 $$
-20\tau \le 49\nu-\max\left\{\kappa,\ c\sqrt{\nu},\ \frac{c_1\nu}{4\Delta}\right\}.
+20\tau \le 49\nu-\max\left\lbrace \kappa, c\sqrt{\nu}, \frac{c_1\nu}{4\Delta}\right\rbrace.
 $$
 
 Here $\Delta$ is the maximum degree and $\kappa$ counts components in the graph on triangles joined when they share an edge. The constants below are positive and independent of the graph. Section 23 also retains the deficit $d=\nu-p$, where $p$ is the minimum number of groups among feasible families of maximum score. The conjectured factor two remains open here.
